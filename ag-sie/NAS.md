@@ -14,9 +14,11 @@ recorrido/          → el recorrido con el ganadero que habla
    index.html
    img/
    voz/             → audios (solo hacen falta voces.js y las carpetas de voz)
+   avatar/          → videos del avatar de IA, cuando existan (avatar.js y escena-N.mp4)
 ```
 
-No hace falta copiar `mockups/`, `NAS.md` ni `recorrido/voz/generar.py`.
+No hace falta copiar `mockups/`, `NAS.md`, `recorrido/voz/generar.py` ni
+`recorrido/avatar/audio/`, `originales/` o los `.py`.
 
 Para bajar los archivos: en GitHub abre el repositorio, cambia a la rama
 `claude/charming-rubin-0kvbi6`, pulsa **Code → Download ZIP** y descomprime.

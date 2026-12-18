@@ -4,10 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AG-SIE explicado en 2 minutos</title>
-<meta name="claude:search" content="Recorrido narrado de AG-SIE, un sistema de engorda para ganaderos en México: un ganadero animado en 2D, con sombrero y bigote, mueve la boca al hablar y en siete escenas con voz en español y subtítulos explica de forma sencilla cómo ayuda en la llegada del ganado, los comederos, la planta, la salud y el costo por kilo ganado. El visitante pulsa reproducir, avanza por capítulos y termina con un botón de WhatsApp. Fondo verde noche con acentos dorados, como un video explicativo.">
+<meta name="claude:search" content="Recorrido narrado de AG-SIE, un sistema de engorda para ganaderos en México: un ganadero animado en 2D (o un presentador en video cuando lo hay) explica en siete escenas, con voz en español y subtítulos, de forma sencilla cómo ayuda en la llegada del ganado, los comederos, la planta, la salud y el costo por kilo ganado. El visitante pulsa reproducir, avanza por capítulos y termina con un botón de WhatsApp. Fondo verde noche con acentos dorados, como un video explicativo.">
 <!--
   AG-SIE · Recorrido narrado (prototipo de un solo archivo)
   - El ganadero animado es un SVG dentro de esta página; su boca sigue la voz.
+  - Avatar: si existe avatar/avatar.js (videos de un avatar de IA, uno por escena),
+    se muestra el video en lugar del ganadero dibujado; ver avatar/GUIA.md.
   - Voz: voz/voces.js trae las voces generadas (un mp3 por frase y su curva de
     volumen para la boca); se crean con voz/generar.py. Sin ese archivo se usa
     la voz del navegador (speechSynthesis).
@@ -67,11 +69,17 @@ h1{font-size:clamp(34px,5vw,52px);max-width:20ch}
 .vaq .shirt{fill:color-mix(in srgb,#e6ae48 28%,#0c1410);stroke:rgba(237,241,234,.22);stroke-width:2}
 .vaq .hat{fill:color-mix(in srgb,#e6ae48 72%,#edf1ea);stroke:rgba(12,20,16,.35);stroke-width:1.5}
 .vaq .brow{fill:none;stroke:#0c1410;stroke-width:6;stroke-linecap:round}
+.pres{position:absolute;left:1.5%;bottom:0;width:27%;aspect-ratio:3/4;max-height:86%;border-radius:16px 16px 0 0;overflow:hidden;z-index:4;background:#0f1a14;border:1px solid var(--line);border-bottom:0}
+.pres[hidden]{display:none}
+.pres video{width:100%;height:100%;object-fit:cover;display:block}
+.pres span{position:absolute;left:8px;bottom:8px;font-size:11px;padding:2px 8px;border-radius:999px;background:rgba(12,20,16,.75);color:var(--mute)}
 .scene,.cap{padding-left:31%!important}
 @media(max-width:640px){
   .scene{padding:52px 14px 160px!important}
   .cap{padding-left:118px!important}
   .vaq{height:150px;left:-6px}
+  .pres{width:104px;left:6px}
+  .pres span{display:none}
 }
 .eq{display:flex;gap:2px;align-items:flex-end;height:14px}
 .eq i{width:3px;height:4px;background:var(--ac);border-radius:2px}
@@ -337,6 +345,11 @@ h1{font-size:clamp(34px,5vw,52px);max-width:20ch}
         </svg>
       </div>
 
+      <div class="pres" id="pres" hidden>
+        <video id="av" playsinline preload="auto"></video>
+        <span>Avatar generado con IA</span>
+      </div>
+
       <div class="cap"><p id="cap"></p></div>
 
       <div class="start" id="start">
@@ -368,6 +381,7 @@ h1{font-size:clamp(34px,5vw,52px);max-width:20ch}
   <p class="note">Las cifras de las escenas son de ejemplo. El personaje es ilustrativo y su voz es generada por computadora.</p>
 </main>
 
+<script src="avatar/avatar.js"></script>
 <script src="voz/voces.js"></script>
 <script>
 {
@@ -454,7 +468,28 @@ requestAnimationFrame(frame);
 let gestT=-1e4;const gesture=()=>{gestT=performance.now()};
 
 /* ===== Selector de voz (temporal, para elegir la definitiva) ===== */
-if(ORDEN.length>1){
+/* ===== Avatar de IA: si hay videos, sustituyen al ganadero dibujado ===== */
+const AV=window.AVATAR||null,avv=$('av');let avS=-1;
+if(AV){
+  $('vaq').hidden=true;$('pres').hidden=false;VOZ=null;$('vstat').textContent='';
+  document.querySelector('.note').textContent='Las cifras de las escenas son de ejemplo. El presentador es un avatar generado con inteligencia artificial.';
+  avv.addEventListener('timeupdate',()=>{
+    if(avS!==i)return;const c=AV.cues[i]||[0];let n=0;
+    c.forEach((t,j)=>{if(avv.currentTime+.05>=t)n=j});
+    if(n!==k){k=n;paint()}
+  });
+}
+const avPlay=()=>{
+  const tok=++run;
+  if(avS!==i){avv.src=AV.files[i];avS=i}
+  avv.muted=!voiceOn;
+  avv.onended=()=>{if(tok!==run||!playing)return;k=ESCENAS[i].s.length-1;
+    if(i<ESCENAS.length-1)timer=setTimeout(()=>{if(tok===run&&playing)go(i+1)},700);else{playing=false;paint()}};
+  avv.play().catch(()=>{avv.muted=true;avv.play().catch(()=>{})});
+  paint();
+};
+
+if(ORDEN.length>1&&!AV){
   $('voces').innerHTML='<small>Elige la voz que más te guste (este selector es temporal):</small>'+ORDEN.map(v=>`<button role="radio" data-v="${v}" aria-checked="${v===vid}">${VOCES[v].nombre}</button>`).join('');
   $('voces').addEventListener('click',e=>{
     const b=e.target.closest('[data-v]');if(!b)return;
@@ -488,7 +523,7 @@ const countUp=()=>{
   requestAnimationFrame(step);
 };
 
-const stopAll=()=>{run++;clearTimeout(timer);if(synth)synth.cancel();if(cur){cur.pause();cur=null}talkStop()};
+const stopAll=()=>{run++;clearTimeout(timer);if(synth)synth.cancel();if(cur){cur.pause();cur=null}talkStop();if(AV){avv.pause();avS=-1}};
 
 const advance=tok=>{
   if(tok!==run||!playing)return;
@@ -503,6 +538,7 @@ const advance=tok=>{
 const silent=tok=>{const t=ESCENAS[i].s[k];talkText(t);timer=setTimeout(()=>advance(tok),Math.max(2600,t.length*MS))};
 
 const say=()=>{
+  if(AV){avPlay();return}
   const tok=++run,text=ESCENAS[i].s[k],key=`${i}-${k}`;
   paint();
   if(k===0)gesture();
@@ -535,6 +571,7 @@ const go=n=>{
 };
 const play=()=>{
   $('start').hidden=true;playing=true;
+  if(AV){if(avv.ended&&i===ESCENAS.length-1){i=0;k=0;avS=-1}if(i===5&&avS!==i)countUp();avPlay();return}
   if(cur&&cur.paused){ // reanudar el audio donde iba
     const tok=++run,a=cur;a.onended=()=>{if(cur===a)cur=null;advance(tok)};
     a.play().catch(()=>silent(tok));paint();return;
@@ -545,6 +582,7 @@ const play=()=>{
 };
 const pause=()=>{
   playing=false;run++;clearTimeout(timer);if(synth)synth.cancel();
+  if(AV)avv.pause();
   if(cur)cur.pause();else talkStop();
   paint();
 };
@@ -559,6 +597,7 @@ $('voice').addEventListener('click',()=>{
   voiceOn=!voiceOn;
   $('voice').setAttribute('aria-pressed',voiceOn);$('voice').setAttribute('aria-label',voiceOn?'Voz activada':'Voz apagada');
   $('wave').style.display=voiceOn?'':'none';
+  if(AV){avv.muted=!voiceOn;paint();return}
   if(playing){stopAll();say()}else{if(cur){cur.pause();cur=null}paint()}
 });
 addEventListener('keydown',e=>{
@@ -567,7 +606,7 @@ addEventListener('keydown',e=>{
   if(e.key==='ArrowRight')go(i+1);
   if(e.key==='ArrowLeft')go(i-1);
 });
-addEventListener('pagehide',()=>{if(synth)synth.cancel();if(cur)cur.pause()});
+addEventListener('pagehide',()=>{if(synth)synth.cancel();if(cur)cur.pause();avv.pause()});
 paint();
 }
 </script>
