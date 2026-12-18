@@ -79,6 +79,9 @@ a{color:inherit}
 .stagewrap{perspective:1400px;display:grid;place-items:center;z-index:2;padding:16px}
 #device{height:100%;max-height:440px;aspect-ratio:4/3;max-width:100%;border-radius:26px;padding:12px;background:#0c1410;border:2px solid rgba(237,241,234,.28);box-shadow:0 40px 80px -30px rgba(0,0,0,.9),inset 0 0 0 6px rgba(237,241,234,.05);will-change:transform}
 #device .ph{height:100%;border-radius:16px}
+.stagewrap{min-height:0}
+#device{position:relative}
+#device img{position:absolute;inset:12px;width:calc(100% - 24px)!important;height:calc(100% - 24px)!important}
 .herofoot{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 32px;padding:0 max(6vw,16px) 28px;z-index:3}
 .herofoot p{max-width:48ch;color:var(--mute);font-size:16px}
 .dots{display:flex;gap:8px}
@@ -155,10 +158,10 @@ details[open] .plus{transform:rotate(45deg)}
   </div>
   <div class="stagewrap">
     <div id="device">
-      <!-- IMAGEN 1 de 6: captura limpia de la pantalla de lectura de comederos en tablet.
+      <!-- IMAGEN 1 de 6 (hoy: pantalla ilustrativa de ag-sie/mockups; cámbienla por una captura real): captura limpia de la pantalla de lectura de comederos en tablet.
            Formato 4:3, 1600×1200 px. Reemplaza el div .ph por:
            <img src="img/hero-comederos.png" alt="Lectura de comederos en AG-SIE" style="width:100%;height:100%;object-fit:cover;border-radius:16px"> -->
-      <div class="ph"><b>Imagen 1</b><span>Captura de la pantalla de lectura de comederos en tablet, 4:3</span></div>
+      <img src="img/hero-comederos.png" alt="Pantalla de ejemplo: lectura de comederos de AG-SIE en tablet" style="width:100%;height:100%;object-fit:cover;border-radius:16px;display:block">
     </div>
   </div>
   <div class="herofoot">
@@ -169,7 +172,7 @@ details[open] .plus{transform:rotate(45deg)}
         <button class="btn btn-ln" data-open-modal>Probar el sistema</button>
       </div>
     </div>
-    <div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+    <div class="grid gap-3 justify-items-end"><span class="mute text-[13px]">Pantalla ilustrativa con datos de ejemplo</span><div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div></div>
   </div>
 </section>
 
@@ -396,21 +399,21 @@ const calc=()=>{
 $('sim-inputs').addEventListener('input',calc);calc();
 
 /* ---------- Módulos ----------
-   IMÁGENES 2 a 5 de 6: una captura limpia por módulo (sin nombres reales,
+   IMÁGENES 2 a 5 de 6 (hoy: pantallas ilustrativas de ag-sie/mockups; cámbienlas por capturas reales): una captura limpia por módulo (sin nombres reales,
    folios ni placas). Formato 16:10, 1600×1000 px. Para usarlas, llena el
    campo img de cada módulo con la ruta, ej. img:'img/compras.png'.
 -------------------------------- */
 const MODS=[
-  {n:'Compras y recepción',img:'',ph:'Imagen 2',phd:'Captura de pre-folios: lista de compras por recibir, 16:10',
+  {n:'Compras y recepción',img:'img/compras.png',ph:'Imagen 2',phd:'Captura de pre-folios: lista de compras por recibir, 16:10',
    p:'Registra la compra antes de que llegue el ganado y recibe sin volver a capturar.',
    f:['Pre-folios con origen, cabezas, peso y precio pactado','Recepción global por lote o individual por cabeza','Control de guías, facturas y certificados','Merma de traslado contra el peso de origen']},
-  {n:'Báscula y calidad',img:'',ph:'Imagen 3',phd:'Captura de ticket de báscula con parámetros de calidad por contrato, 16:10',
+  {n:'Báscula y calidad',img:'img/bascula.png',ph:'Imagen 3',phd:'Captura de ticket de báscula con parámetros de calidad por contrato, 16:10',
    p:'Cada pesada queda ligada a su contrato y el castigo por calidad se calcula solo.',
    f:['Pesaje de ganado y de insumos en el mismo sistema','Humedad, impurezas y daño contra lo pactado','Descuentos con la fórmula del contrato','Historial por proveedor para negociar con datos']},
-  {n:'Planta y comederos',img:'',ph:'Imagen 4',phd:'Captura de lectura de comederos o de batches de planta, 16:10',
+  {n:'Planta y comederos',img:'img/planta.png',ph:'Imagen 4',phd:'Captura de lectura de comederos o de batches de planta, 16:10',
    p:'Lo que se lee en el comedero se convierte en lo que se sirve en el siguiente servicio.',
    f:['Lectura de comederos en dos servicios al día','Captura sin señal; se sincroniza al volver','Batches por fórmula con descuento de insumos','Vista de escritorio para nutriólogo y gerente']},
-  {n:'Salud animal e inventarios',img:'',ph:'Imagen 5',phd:'Captura del kardex del lote con aretes SINIIGA, 16:10',
+  {n:'Salud animal e inventarios',img:'img/kardex.png',ph:'Imagen 5',phd:'Captura del kardex del lote con aretes SINIIGA, 16:10',
    p:'Cada cabeza que entra, se enferma, se mueve o sale queda en el kardex del lote.',
    f:['Reciba: aretes SINIIGA, vacunas y corral','Enfermería con tratamiento, dosis y días de retiro','Kardex: entradas, bajas, traspasos y ventas','Inventario de medicamento ligado al consumo']}
 ];
@@ -419,7 +422,7 @@ $('mod-tabs').innerHTML=MODS.map((m,i)=>`<button class="tab" role="tab" id="mt-$
 const setMod=(i,anim)=>{modI=i;const m=MODS[i];
   document.querySelectorAll('#mod-tabs .tab').forEach((b,j)=>{b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1});
   $('mod-panel').setAttribute('aria-labelledby','mt-'+i);
-  const media=m.img?`<img src="${m.img}" alt="${m.n} en AG-SIE" class="w-full rounded-[14px]">`:`<div class="ph" style="aspect-ratio:16/10"><b>${m.ph}</b><span>${m.phd}</span></div>`;
+  const media=m.img?`<img src="${m.img}" alt="Pantalla de ejemplo de ${m.n} en AG-SIE" class="w-full rounded-[14px] block" style="border:1px solid var(--line)"><p class="mute text-[14px] mt-2">Pantalla ilustrativa con datos de ejemplo.</p>`:`<div class="ph" style="aspect-ratio:16/10"><b>${m.ph}</b><span>${m.phd}</span></div>`;
   $('mod-panel').innerHTML=`${media}<p class="text-[20px] mt-8">${m.p}</p>
   <ul class="grid sm:grid-cols-2 gap-x-8 gap-y-3 mt-6">${m.f.map(x=>`<li class="flex gap-3"><span class="mt-[11px] w-1.5 h-1.5 rounded-full bg-ac shrink-0"></span><span class="mute">${x}</span></li>`).join('')}</ul>
   <a class="btn btn-ln mt-8" href="${waLink('Hola, quiero ver en una demo el módulo de '+m.n+' de AG-SIE.')}" target="_blank" rel="noopener">Ver este módulo en demo</a>`;

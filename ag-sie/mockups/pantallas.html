@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<title>AG-SIE pantallas de ejemplo</title>
+<!--
+  Pantallas ILUSTRATIVAS de AG-SIE con datos genéricos (no son capturas reales).
+  Se exportan a PNG con ag-sie/mockups/render.js y se guardan en ag-sie/img/.
+  Cuando tengan capturas reales y limpias del sistema, reemplacen esos PNG.
+  Colores: solo los 3 de la marca (#0c1410, #edf1ea, #38c47c) y sus transparencias.
+-->
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--d:#0c1410;--l:#edf1ea;--a:#38c47c;--m:rgba(12,20,16,.58);--ln:rgba(12,20,16,.12);--sf:rgba(12,20,16,.04);--as:rgba(56,196,124,.16)}
+*{box-sizing:border-box;margin:0}
+body{background:#777;font:14px/1.4 Barlow,sans-serif;color:var(--d);padding:20px;display:grid;gap:20px;justify-content:start}
+.scr{background:var(--l);overflow:hidden;position:relative;display:flex}
+.tab{width:800px;height:600px;flex-direction:column}
+.desk{width:800px;height:500px}
+h1,h2,.big{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:1.05}
+.top{display:flex;align-items:center;gap:10px;padding:14px 20px;border-bottom:1px solid var(--ln);background:#fff0}
+.logo{width:24px;height:24px;border-radius:6px;background:var(--a);display:grid;place-items:center}
+.pill{border-radius:999px;padding:4px 10px;font-size:12px;font-weight:600}
+.pd{background:var(--d);color:var(--l)}
+.pa{background:var(--as);color:var(--d)}
+.po{border:1px solid var(--ln);color:var(--m)}
+.m{color:var(--m)}
+.btn{background:var(--a);color:var(--d);font-weight:600;border-radius:8px;padding:9px 14px;font-size:13px}
+.btn2{border:1px solid var(--ln);border-radius:8px;padding:8px 12px;font-size:13px;font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{text-align:left;font-weight:600;color:var(--m);padding:8px 10px;border-bottom:1px solid var(--ln);font-size:11.5px}
+td{padding:9px 10px;border-bottom:1px solid var(--ln);white-space:nowrap}
+th{white-space:nowrap}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.side{width:168px;background:var(--d);color:var(--l);padding:16px 12px;display:flex;flex-direction:column;gap:2px;flex:none}
+.side .brand{display:flex;align-items:center;gap:8px;font-family:"Barlow Condensed";font-weight:700;font-size:20px;margin:0 6px 18px}
+.side a{padding:8px 10px;border-radius:7px;color:rgba(237,241,234,.66);font-size:13px}
+.side a.on{background:rgba(237,241,234,.1);color:var(--l);font-weight:600;box-shadow:inset 3px 0 0 var(--a)}
+.side .foot{margin-top:auto;font-size:11px;color:rgba(237,241,234,.45);padding:0 8px}
+.main{flex:1;display:flex;flex-direction:column;min-width:0}
+.head{display:flex;align-items:center;gap:10px;padding:16px 22px 12px}
+.head h2{font-size:26px}
+.body{padding:0 22px 18px;flex:1;min-height:0}
+.box{border:1px solid var(--ln);border-radius:10px;background:rgba(255,255,255,.45)}
+.sc{display:flex;gap:6px}
+.sc span{width:34px;height:34px;border-radius:8px;border:1px solid var(--ln);display:grid;place-items:center;font-weight:600}
+.sc span.on{background:var(--a);border-color:var(--a)}
+.bar{height:6px;border-radius:6px;background:var(--ln)}
+.bar i{display:block;height:6px;border-radius:6px;background:var(--a)}
+.bar i.d{background:var(--d)}
+.ok{color:#1f7a4a;font-weight:600}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--a);margin-right:6px}
+.dot.d{background:var(--d)}
+.dot.o{background:transparent;border:1.5px solid var(--d)}
+</style>
+</head>
+<body>
+
+<!-- 1 · Tablet: lectura de comederos (4:3) -->
+<section class="scr tab" id="s1">
+  <div class="top">
+    <span class="logo"><svg width="14" height="14" viewBox="0 0 34 34"><path d="M7 22a10 10 0 0 1 20 0" fill="none" stroke="#0c1410" stroke-width="4" stroke-linecap="round"/><path d="M17 22l6-7" stroke="#0c1410" stroke-width="4" stroke-linecap="round"/></svg></span>
+    <b style="font-size:15px">Lectura de comederos</b>
+    <span class="pill po" style="margin-left:6px">Servicio 1</span>
+    <span class="pill pd" style="margin-left:auto">Sin señal · 12 lecturas guardadas</span>
+  </div>
+  <div style="padding:14px 20px 8px;display:flex;align-items:end;justify-content:space-between">
+    <div><h1 style="font-size:30px">Sección norte</h1><p class="m">Corrales 1 a 6 de 24 · escala 0 vacío, 3 sobrante alto</p></div>
+    <div class="m" style="text-align:right;font-size:12px">Recorrido de la mañana<br><b style="color:#0c1410;font-size:14px">8 de 24 corrales</b></div>
+  </div>
+  <div style="padding:0 20px;flex:1">
+    <table>
+      <thead><tr><th>Corral</th><th class="n">Cabezas</th><th class="n">Servido ayer</th><th style="padding-left:24px">Lectura</th><th>Ajuste sugerido</th></tr></thead>
+      <tbody id="t1"></tbody>
+    </table>
+  </div>
+  <div style="padding:14px 20px;border-top:1px solid var(--ln);display:flex;align-items:center;gap:16px">
+    <div style="flex:1"><div class="bar"><i style="width:33%"></i></div><p class="m" style="font-size:12px;margin-top:6px">Se sincroniza al volver la señal</p></div>
+    <span class="btn2">Agregar nota</span><span class="btn">Guardar y seguir</span>
+  </div>
+</section>
+
+<!-- 2 · Compras y recepción: pre-folios (16:10) -->
+<section class="scr desk" id="s2">
+  <nav class="side"></nav>
+  <div class="main">
+    <div class="head"><div><p class="m" style="font-size:12px">Compras y recepción</p><h2>Pre-folios por recibir</h2></div><span class="btn2" style="margin-left:auto">Filtrar</span><span class="btn">Nuevo pre-folio</span></div>
+    <div class="body"><div class="box">
+      <table>
+        <thead><tr><th>Pre-folio</th><th>Proveedor</th><th>Origen</th><th class="n">Cabezas</th><th class="n">Peso origen</th><th>Modalidad</th><th>Documentos</th><th>Llegada</th></tr></thead>
+        <tbody id="t2"></tbody>
+      </table>
+    </div>
+    <div style="display:flex;gap:28px;margin-top:16px;font-size:12.5px" class="m"><span><b style="color:#0c1410;font-size:18px" class="big">285</b> cabezas por recibir</span><span><b style="color:#0c1410;font-size:18px" class="big">2</b> pre-folios con documentos pendientes</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · Báscula y calidad: ticket de insumo (16:10) -->
+<section class="scr desk" id="s3">
+  <nav class="side"></nav>
+  <div class="main">
+    <div class="head"><div><p class="m" style="font-size:12px">Báscula y calidad</p><h2>Ticket de báscula · insumo</h2></div><span class="pill pa" style="margin-left:auto">Contrato de ejemplo</span></div>
+    <div class="body" style="display:grid;grid-template-columns:190px 1fr;gap:14px">
+      <div class="box" style="padding:14px">
+        <p class="m" style="font-size:12px">Producto</p><p style="font-weight:600">Maíz rolado</p>
+        <p class="m" style="font-size:12px;margin-top:10px">Proveedor</p><p style="font-weight:600">Proveedor D</p>
+        <div style="margin-top:14px;display:grid;gap:8px">
+          <div style="display:flex;justify-content:space-between"><span class="m">Bruto</span><b>34,520 kg</b></div>
+          <div style="display:flex;justify-content:space-between"><span class="m">Tara</span><b>14,180 kg</b></div>
+          <div style="display:flex;justify-content:space-between;border-top:1px solid var(--ln);padding-top:8px"><span>Neto</span><b class="big" style="font-size:22px">20,340 kg</b></div>
+        </div>
+      </div>
+      <div class="box">
+        <p style="padding:12px 12px 4px;font-weight:600">Calidad contra contrato</p>
+        <table>
+          <thead><tr><th>Parámetro</th><th class="n">Resultado</th><th class="n">Límite</th><th>Estado</th><th class="n">Descuento</th></tr></thead>
+          <tbody>
+            <tr><td>Humedad</td><td class="n">14.8 %</td><td class="n">máx. 14.0 %</td><td><span class="dot d"></span>Fuera</td><td class="n"><b>0.8 %</b></td></tr>
+            <tr><td>Impurezas</td><td class="n">1.2 %</td><td class="n">máx. 2.0 %</td><td><span class="dot"></span>Dentro</td><td class="n">0.0 %</td></tr>
+            <tr><td>Dañado</td><td class="n">3.0 %</td><td class="n">máx. 5.0 %</td><td><span class="dot"></span>Dentro</td><td class="n">0.0 %</td></tr>
+            <tr><td>Quebrado</td><td class="n">4.1 %</td><td class="n">máx. 6.0 %</td><td><span class="dot"></span>Dentro</td><td class="n">0.0 %</td></tr>
+          </tbody>
+        </table>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:14px 12px"><span class="m">Neto a pagar con descuento</span><b class="big" style="font-size:28px">20,177 kg</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · Planta y comederos: batches del servicio (16:10) -->
+<section class="scr desk" id="s4">
+  <nav class="side"></nav>
+  <div class="main">
+    <div class="head"><div><p class="m" style="font-size:12px">Planta de alimentos</p><h2>Batches del servicio 1</h2></div><span class="pill po" style="margin-left:auto">Pedido generado con la lectura de comederos</span></div>
+    <div class="body" style="display:grid;grid-template-columns:1fr 210px;gap:16px">
+      <div class="box">
+        <table>
+          <thead><tr><th>Batch</th><th>Fórmula</th><th class="n">Programado</th><th class="n">Real</th><th class="n">Dif.</th><th>Corrales</th></tr></thead>
+          <tbody id="t4"></tbody>
+        </table>
+      </div>
+      <div class="box" style="padding:14px">
+        <p style="font-weight:600">Insumos descontados</p>
+        <div id="ins" style="display:grid;gap:11px;margin-top:12px"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · Salud e inventarios: kardex del lote (16:10) -->
+<section class="scr desk" id="s5">
+  <nav class="side"></nav>
+  <div class="main">
+    <div class="head"><div><p class="m" style="font-size:12px">Salud animal e inventarios</p><h2>Kardex · lote L-0007</h2></div><span class="pill pa" style="margin-left:auto">Aretes SINIIGA 59 de 59</span></div>
+    <div class="body" style="display:grid;grid-template-columns:1fr 200px;gap:16px">
+      <div class="box">
+        <table>
+          <thead><tr><th>Día</th><th>Movimiento</th><th>Detalle</th><th class="n">Cabezas</th><th class="n">Existencia</th></tr></thead>
+          <tbody id="t5"></tbody>
+        </table>
+      </div>
+      <div class="box" style="padding:14px;display:grid;gap:12px;align-content:start">
+        <div><p class="m" style="font-size:12px">Existencia</p><p class="big" style="font-size:34px">47</p></div>
+        <div><p class="m" style="font-size:12px">En enfermería</p><p class="big" style="font-size:24px">3</p><p class="m" style="font-size:11.5px">Retiro activo: 21 días</p></div>
+        <div><p class="m" style="font-size:12px">Corral actual</p><p style="font-weight:600">C-04</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+{
+const side=on=>`<div class="brand"><span class="logo"><svg width="14" height="14" viewBox="0 0 34 34"><path d="M7 22a10 10 0 0 1 20 0" fill="none" stroke="#0c1410" stroke-width="4" stroke-linecap="round"/><path d="M17 22l6-7" stroke="#0c1410" stroke-width="4" stroke-linecap="round"/></svg></span>AG-SIE</div>`+
+  ['Compras','Báscula','Planta','Comederos','Salud','Inventarios','Reportes'].map(x=>`<a class="${x===on?'on':''}">${x}</a>`).join('')+`<div class="foot">Datos de ejemplo</div>`;
+const S=document.querySelectorAll('.side');['Compras','Báscula','Planta','Salud'].forEach((x,i)=>S[i].innerHTML=side(x));
+const sc=v=>`<div class="sc">${[0,1,2,3].map(n=>`<span class="${n===v?'on':''}">${n}</span>`).join('')}</div>`;
+document.getElementById('t1').innerHTML=[['C-01',62,'1,240',1,'Igual'],['C-02',58,'980',0,'+5 %'],['C-03',64,'1,410',3,'−10 %'],['C-04',47,'1,150',2,'−5 %'],['C-05',60,'1,195',1,'Igual'],['C-06',55,'1,060',null,'Pendiente']]
+  .map(([c,h,k,v,a])=>`<tr><td><b>${c}</b></td><td class="n">${h}</td><td class="n">${k} kg</td><td style="padding-left:24px">${sc(v)}</td><td class="${a==='Pendiente'?'m':''}" style="font-weight:600">${a}</td></tr>`).join('');
+document.getElementById('t2').innerHTML=[['PF-0001','Proveedor A','Chihuahua',60,'248 kg','Global','Completos','Hoy'],['PF-0002','Proveedor B','Durango',42,'231 kg','Individual','Falta guía','Hoy'],['PF-0003','Proveedor C','Sonora',88,'255 kg','Global','Completos','Mañana'],['PF-0004','Proveedor A','Chihuahua',35,'242 kg','Individual','Falta factura','Mañana'],['PF-0005','Proveedor E','Coahuila',60,'260 kg','Global','Completos','En 3 días']]
+  .map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td class="n">${r[3]}</td><td class="n">${r[4]}</td><td>${r[5]}</td><td>${r[6]==='Completos'?'<span class="dot"></span>':'<span class="dot o"></span>'}${r[6]}</td><td>${r[7]}</td></tr>`).join('');
+document.getElementById('t4').innerHTML=[['B-01','Iniciación','3,200','3,186','−0.4 %','C-01 a C-03'],['B-02','Desarrollo','4,000','4,021','+0.5 %','C-04 a C-08'],['B-03','Desarrollo','4,000','3,994','−0.2 %','C-09 a C-12'],['B-04','Finalización','4,500','4,512','+0.3 %','C-13 a C-18'],['B-05','Finalización','4,500','—','—','C-19 a C-24']]
+  .map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td class="n">${r[2]} kg</td><td class="n">${r[3]}${r[3]==='—'?'':' kg'}</td><td class="n">${r[4]}</td><td>${r[5]}</td></tr>`).join('')+`<tr><td colspan="6" class="m" style="border:0">B-05 en preparación · 4 de 5 batches terminados</td></tr>`;
+document.getElementById('ins').innerHTML=[['Maíz rolado',72],['Rastrojo',48],['Pasta de soya',35],['Melaza',22],['Premezcla',15]]
+  .map(([n,w])=>`<div><div style="display:flex;justify-content:space-between;font-size:12px"><span>${n}</span><span class="m">${w}%</span></div><div class="bar" style="margin-top:4px"><i class="d" style="width:${w}%"></i></div></div>`).join('')+`<p class="m" style="font-size:11px">Existencia restante en almacén</p>`;
+document.getElementById('t5').innerHTML=[['1','Entrada','PF-0001 · báscula global','+60','60'],['1','Reciba','Aretes SINIIGA, vacuna y desparasitación','60','60'],['9','Enfermería','Tratamiento respiratorio, retiro 21 días','3','60'],['14','Baja','Muerte, causa registrada','−1','59'],['30','Traspaso','A corral C-04','59','59'],['112','Venta','Embarque a rastro, báscula individual','−12','47']]
+  .map(r=>`<tr><td>${r[0]}</td><td><b>${r[1]}</b></td><td class="m">${r[2]}</td><td class="n">${r[3]}</td><td class="n">${r[4]}</td></tr>`).join('');
+}
+</script>
+</body>
+</html>
