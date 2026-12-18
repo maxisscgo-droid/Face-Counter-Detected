@@ -4,13 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AG-SIE explicado en 2 minutos</title>
-<meta name="claude:search" content="Recorrido narrado de AG-SIE, un sistema de engorda para ganaderos en México: siete escenas animadas con voz en español y subtítulos explican de forma sencilla cómo ayuda en la llegada del ganado, los comederos, la planta, la salud y el costo por kilo ganado. El visitante pulsa reproducir, avanza por capítulos y termina con un botón de WhatsApp. Fondo verde noche con acentos dorados, como un video explicativo.">
+<meta name="claude:search" content="Recorrido narrado de AG-SIE, un sistema de engorda para ganaderos en México: un ganadero animado en 2D, con sombrero y bigote, mueve la boca al hablar y en siete escenas con voz en español y subtítulos explica de forma sencilla cómo ayuda en la llegada del ganado, los comederos, la planta, la salud y el costo por kilo ganado. El visitante pulsa reproducir, avanza por capítulos y termina con un botón de WhatsApp. Fondo verde noche con acentos dorados, como un video explicativo.">
 <!--
   AG-SIE · Recorrido narrado (prototipo de un solo archivo)
-  - La voz la pone el navegador (speechSynthesis), en español de México si el
-    equipo lo tiene. Los subtítulos siempre se ven, con o sin sonido.
-  - Para usar una voz grabada (por ejemplo, la del dueño), graben un audio por
-    escena y pónganlo en ESCENAS[n].audio; ver "AUDIO GRABADO" abajo.
+  - El ganadero animado es un SVG dentro de esta página; su boca sigue la voz.
+  - Voz: voz/voces.js trae las voces generadas (un mp3 por frase y su curva de
+    volumen para la boca); se crean con voz/generar.py. Sin ese archivo se usa
+    la voz del navegador (speechSynthesis).
+    Los subtítulos siempre se ven, con o sin sonido.
   - Colores: fondo #0c1410, texto #edf1ea, acento #e6ae48 y sus transparencias.
 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -40,9 +41,11 @@ h1{font-size:clamp(34px,5vw,52px);max-width:20ch}
 .player{margin-top:28px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#0f1a14}
 .screen{position:relative;aspect-ratio:16/9;overflow:hidden;background:radial-gradient(90% 90% at 50% 40%,rgba(237,241,234,.05),transparent 70%)}
 @media(max-width:640px){
-  .screen{aspect-ratio:auto;height:min(600px,150vw)}
-  .scene{padding:52px 14px 128px}
-  .cap{min-height:120px}
+  .screen{aspect-ratio:auto;height:min(620px,158vw)}
+  .scene{padding:52px 14px 160px!important}
+  .cap{min-height:132px;padding-left:118px!important;justify-content:flex-start}
+  .cap p{text-align:left;font-size:16px}
+
   .phone{width:200px;padding:10px}
   .pr{padding:5px 2px;font-size:13px}
   .meter .hd{font-size:24px!important}
@@ -56,7 +59,20 @@ h1{font-size:clamp(34px,5vw,52px);max-width:20ch}
 .scene.on{opacity:1;visibility:visible}
 .chap{position:absolute;top:16px;left:18px;font-size:14px;color:var(--ac);font-weight:600;z-index:3}
 .narr{position:absolute;top:12px;right:14px;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute);z-index:3}
-.narr img{width:34px;height:34px;border-radius:50%;display:block;background:var(--ink);padding:2px}
+.vaq{position:absolute;left:1%;bottom:0;height:72%;aspect-ratio:260/330;z-index:4;pointer-events:none}
+.vaq svg{width:100%;height:100%;display:block;overflow:visible}
+.vaq .skin{fill:color-mix(in srgb,#e6ae48 40%,#edf1ea)}
+.vaq .skin2{fill:color-mix(in srgb,#e6ae48 66%,#edf1ea)}
+.vaq .dk{fill:#0c1410}
+.vaq .shirt{fill:color-mix(in srgb,#e6ae48 28%,#0c1410);stroke:rgba(237,241,234,.22);stroke-width:2}
+.vaq .hat{fill:color-mix(in srgb,#e6ae48 72%,#edf1ea);stroke:rgba(12,20,16,.35);stroke-width:1.5}
+.vaq .brow{fill:none;stroke:#0c1410;stroke-width:6;stroke-linecap:round}
+.scene,.cap{padding-left:31%!important}
+@media(max-width:640px){
+  .scene{padding:52px 14px 160px!important}
+  .cap{padding-left:118px!important}
+  .vaq{height:150px;left:-6px}
+}
 .eq{display:flex;gap:2px;align-items:flex-end;height:14px}
 .eq i{width:3px;height:4px;background:var(--ac);border-radius:2px}
 .talking .eq i{animation:eq .9s ease-in-out infinite}
@@ -78,6 +94,12 @@ h1{font-size:clamp(34px,5vw,52px);max-width:20ch}
 .seg i{display:block;width:100%;height:5px;border-radius:5px;background:var(--line);overflow:hidden}
 .seg i b{display:block;height:100%;width:0;background:var(--ac);transition:width .4s}
 .vstat{font-size:13px;color:var(--mute);padding:0 6px 10px 12px}
+.vstat:empty{display:none}
+.voces{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:4px 12px 14px}
+.voces:empty{display:none}
+.voces small{color:var(--mute);font-size:13px;width:100%}
+.voces button{min-height:44px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);font-size:15px}
+.voces button[aria-checked=true]{border-color:var(--ac);background:var(--acs);color:var(--ac)}
 
 /* Capítulos */
 .chaps{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0 24px;margin-top:28px;border-top:1px solid var(--line)}
@@ -95,6 +117,7 @@ h1{font-size:clamp(34px,5vw,52px);max-width:20ch}
 .chip .hd{font-size:clamp(24px,3.4vw,40px)}
 .chip small{display:block;color:var(--mute);font-size:14px}
 .chip.ac{border-color:var(--ac);background:var(--acs)}
+@media(min-width:641px){.r1{flex-wrap:nowrap}.r1 .chip{padding:12px 14px}.r1 .chip .hd{font-size:clamp(22px,2.7vw,36px)}}
 .arrow{width:clamp(22px,4vw,44px);height:3px;background:var(--ac);position:relative;border-radius:2px}
 .arrow::after{content:"";position:absolute;right:-2px;top:-5px;border:6.5px solid transparent;border-left:9px solid var(--ac);border-right:0}
 .big{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:clamp(48px,8vw,96px);line-height:1;color:var(--ac)}
@@ -154,12 +177,12 @@ h1{font-size:clamp(34px,5vw,52px);max-width:20ch}
   <div class="player">
     <div class="screen" id="screen">
       <p class="chap" id="chap"></p>
-      <div class="narr" id="narr"><img src="img/icono.png" alt=""><span>Asesor AG-SIE</span><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+      <div class="narr" id="narr"><span>Asesor AG-SIE</span><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
 
       <!-- 1 · Inicio -->
       <section class="scene" aria-label="Inicio">
         <div class="vis">
-          <div class="row">
+          <div class="row r1">
             <div class="chip a1"><span class="hd">Alimento</span><small>lo que comen</small></div>
             <span class="arrow a2"></span>
             <div class="chip a2"><span class="hd">Kilos</span><small>lo que ganan</small></div>
@@ -269,6 +292,51 @@ h1{font-size:clamp(34px,5vw,52px);max-width:20ch}
         </div>
       </section>
 
+<div class="vaq" id="vaq" aria-hidden="true">
+        <svg viewBox="0 0 260 330">
+          <defs>
+            <clipPath id="shc"><path d="M22 332C26 270 66 242 130 240C194 242 234 270 238 332Z"/></clipPath>
+            <clipPath id="mclip"><ellipse id="mc" cx="130" cy="203" rx="12" ry="1.5"/></clipPath>
+          </defs>
+          <g id="body">
+            <path class="shirt" d="M22 332C26 270 66 242 130 240C194 242 234 270 238 332Z"/>
+            <g clip-path="url(#shc)" stroke="#e6ae48" stroke-opacity=".3" stroke-width="7">
+              <path d="M44 230v110M74 230v110M104 230v110M134 230v110M164 230v110M194 230v110M224 230v110M0 262h260M0 292h260M0 322h260"/>
+            </g>
+            <path class="skin2" d="M108 196h44v50c-10 10-34 10-44 0z"/>
+            <path fill="#e6ae48" d="M98 240c10-8 54-8 64 0l-32 36z"/>
+            <path fill="#edf1ea" fill-opacity=".85" d="M98 240l-24 20 36 8zM162 240l24 20-36 8z"/>
+          </g>
+          <g id="head">
+            <ellipse class="skin2" cx="80" cy="160" rx="9" ry="14"/>
+            <ellipse class="skin2" cx="180" cy="160" rx="9" ry="14"/>
+            <path class="skin" d="M80 140c0-40 22-62 50-62s50 22 50 62c0 50-22 84-50 84s-50-34-50-84z"/>
+            <path class="dk" d="M81 124c-3 16-1 30 4 40l6-2c-2-12-2-24 0-36zM179 124c3 16 1 30-4 40l-6-2c2-12 2-24 0-36z"/>
+            <circle cx="100" cy="182" r="10" fill="#e6ae48" fill-opacity=".28"/>
+            <circle cx="160" cy="182" r="10" fill="#e6ae48" fill-opacity=".28"/>
+            <g id="brows"><path class="brow" d="M99 137q12-8 24-2"/><path class="brow" d="M137 135q12-6 24 2"/></g>
+            <g id="eyes">
+              <ellipse class="dk" cx="111" cy="153" rx="5" ry="6.5"/><ellipse class="dk" cx="149" cy="153" rx="5" ry="6.5"/>
+              <circle cx="113" cy="150.5" r="1.6" fill="#edf1ea"/><circle cx="151" cy="150.5" r="1.6" fill="#edf1ea"/>
+            </g>
+            <path class="skin2" d="M130 152c-5 10-9 18-7 24 3 5 11 5 14 0 2-6-2-14-7-24z"/>
+            <g id="mouth">
+              <ellipse id="mo" class="dk" cx="130" cy="203" rx="12" ry="1.5"/>
+              <g clip-path="url(#mclip)">
+                <rect x="110" y="192" width="40" height="7" fill="#edf1ea"/>
+                <ellipse cx="130" cy="215" rx="9" ry="6" fill="#e6ae48" fill-opacity=".55"/>
+              </g>
+            </g>
+            <path class="dk" d="M130 181c-10-6-27-6-35 4-6 8-4 18 2 20 4-8 14-12 33-10 19-2 29 2 33 10 6-2 8-12 2-20-8-10-25-10-35-4z"/>
+            <path fill="#0c1410" fill-opacity=".18" d="M84 112c20 8 72 8 92 0v12c-20 7-72 7-92 0z"/>
+            <path class="hat" d="M86 106c2-32 14-54 44-54s42 22 44 54z"/>
+            <path fill="none" stroke="#0c1410" stroke-opacity=".3" stroke-width="3" stroke-linecap="round" d="M116 58q14 12 28 0"/>
+            <path class="dk" d="M88 92h84l2 13H86z"/>
+            <path class="hat" d="M16 106c10-12 30-4 50 0 20 3 108 3 128 0 20-4 40-12 50 0-6 16-44 16-114 16S22 122 16 106z"/>
+          </g>
+        </svg>
+      </div>
+
       <div class="cap"><p id="cap"></p></div>
 
       <div class="start" id="start">
@@ -288,6 +356,7 @@ h1{font-size:clamp(34px,5vw,52px);max-width:20ch}
       <button class="ib" id="voice" aria-pressed="true" aria-label="Voz activada"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path id="wave" d="M16 8.5a4.5 4.5 0 0 1 0 7M18.5 6a8 8 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
     </div>
     <p class="vstat" id="vstat"></p>
+    <div class="voces" id="voces" role="radiogroup" aria-label="Voz del narrador"></div>
   </div>
 
   <nav class="chaps" id="chaps" aria-label="Capítulos"></nav>
@@ -296,9 +365,10 @@ h1{font-size:clamp(34px,5vw,52px);max-width:20ch}
     <p>¿Quieres verlo con los números de tu corral?</p>
     <a class="btn btn-ac" data-wa href="#" target="_blank" rel="noopener">Agendar demo por WhatsApp</a>
   </div>
-  <p class="note">Las cifras de las escenas son de ejemplo. La voz la genera tu navegador y puede sonar distinta en cada equipo.</p>
+  <p class="note">Las cifras de las escenas son de ejemplo. El personaje es ilustrativo y su voz es generada por computadora.</p>
 </main>
 
+<script src="voz/voces.js"></script>
 <script>
 {
 /* CONFIG · WhatsApp de AG-SIE */
@@ -307,10 +377,9 @@ const MSG='Hola, vi la explicación de AG-SIE y me interesa una demo para mi eng
 document.querySelectorAll('[data-wa]').forEach(a=>a.href=`https://wa.me/${WA}?text=${encodeURIComponent(MSG)}`);
 
 /* GUION · una frase por subtítulo. Lenguaje sencillo, enfocado en el beneficio.
-   AUDIO GRABADO: para usar una voz real, agreguen audio:'audio/escena1.mp3' a
-   cada escena; si existe, se reproduce en lugar de la voz del navegador. */
+   Si se cambia una frase, hay que volver a generar su audio (voz/generar.py). */
 const ESCENAS=[
-  {c:'Inicio',s:['En una engorda, la ganancia depende de algo muy sencillo.','Que cada kilo de alimento se convierta en carne, al menor costo posible.','AG-SIE te ayuda a ver eso todos los días, sin perder el hilo.']},
+  {c:'Inicio',s:['¡Qué tal! Te platico rápido cómo te ayuda AG-SIE en tu engorda.','La ganancia depende de algo muy sencillo: que cada kilo de alimento se convierta en carne, al menor costo posible.','AG-SIE te ayuda a ver eso todos los días, sin perder el hilo.']},
   {c:'Llega el ganado',s:['Cuando llega la jaula, el sistema ya sabe qué viene.','La báscula pesa el ganado y te dice al momento cuánto se perdió en el camino.','Así sabes qué proveedor y qué flete te convienen.']},
   {c:'La comida',s:['En la mañana, el corralero revisa los comederos con el celular, aunque no haya señal.','Si sobró comida, se baja la ración. Si faltó, se sube.','Ni de más, que se tira, ni de menos, que no engorda.']},
   {c:'La planta',s:['La planta prepara el alimento con la fórmula de cada corral.','Y lo que se usa se descuenta solo del almacén.','Sabes cuánto maíz te queda, sin ir a contar.']},
@@ -323,19 +392,79 @@ const $=id=>document.getElementById(id);
 const scenes=[...document.querySelectorAll('.scene')];
 const synth=window.speechSynthesis||null;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let i=0,k=0,playing=false,voiceOn=true,voice=null,run=0,timer=0,audio=null;
+const VOCES=window.VOCES||{},ORDEN=window.VOCES_ORDEN||Object.keys(VOCES);
+let vid=ORDEN[0];try{const g=localStorage.getItem('agsie-voz');if(VOCES[g])vid=g}catch(e){}
+let VOZ=VOCES[vid]||null; // {nombre, fps, files:{'0-0':'voz/a/0-0.mp3'}, env:{'0-0':'0123…'}}
+let i=0,k=0,playing=false,voiceOn=true,voice=null,run=0,timer=0,cur=null;
 
-/* Voz: español de México si existe; si no, otro español */
+/* Voz del navegador: solo si no hay audios generados */
 const pickVoice=()=>{
-  if(!synth)return;
+  if(VOZ){$('vstat').textContent='';return}
+  if(!synth){$('vstat').textContent='Tu navegador no puede leer en voz alta; sigue los subtítulos.';return}
   const vs=synth.getVoices().filter(v=>/^es/i.test(v.lang));
   const rank=v=>(/es[-_]MX/i.test(v.lang)?0:/es[-_](US|419)/i.test(v.lang)?1:2)*10+(/google|natural|neural|online|paulina|sabina|dalia|jorge/i.test(v.name)?0:5);
   voice=vs.sort((a,b)=>rank(a)-rank(b))[0]||null;
   $('vstat').textContent=voice?`Voz: ${voice.name}`:'Tu navegador no tiene voz en español; sigue los subtítulos.';
 };
-if(synth){pickVoice();synth.addEventListener?.('voiceschanged',pickVoice)}else $('vstat').textContent='Tu navegador no puede leer en voz alta; sigue los subtítulos.';
+pickVoice();
+if(synth&&!VOZ)synth.addEventListener?.('voiceschanged',pickVoice);
 
-/* Interfaz */
+/* ===== Boca y gestos del ganadero ===== */
+const mo=$('mo'),mc=$('mc'),head=$('head'),body=$('body'),brows=$('brows'),eyes=$('eyes');
+let mouth=null;            // fuente de la boca: {env,audio,fps} o {vis,t0,ms}
+let open=0,round=0;        // estado suavizado
+const VIS={a:[1,0],á:[1,0],e:[.62,0],é:[.62,0],i:[.42,0],í:[.42,0],o:[.78,1],ó:[.78,1],u:[.5,1],ú:[.5,1],m:[0,0],b:[0,0],p:[0,0],' ':[.05,0]};
+const toVis=t=>[...t.toLowerCase()].map(c=>VIS[c]||(/[a-zñ]/.test(c)?[.22,0]:[.05,0]));
+const MS=62; // milisegundos por letra (ritmo de la boca sin audio)
+const talkText=text=>{mouth={vis:toVis(text),t0:performance.now(),ms:MS}};
+const talkStop=()=>{mouth=null};
+
+const target=now=>{
+  if(!mouth)return[0,0];
+  if(mouth.env){
+    const a=mouth.audio;if(a.paused)return[0,0];
+    const n=Math.floor(a.currentTime*mouth.fps),c=mouth.env.charCodeAt(n)-48;
+    const v=c>=0&&c<=9?c/9:0;
+    return[v,(n>>3)%5===2&&v>.4?.7:0];
+  }
+  if(!playing)return[0,0];
+  const n=Math.floor((now-mouth.t0)/mouth.ms);
+  return mouth.vis[n%mouth.vis.length]||[0,0];
+};
+
+let nextBlink=performance.now()+2500,blinkT=0;
+const frame=now=>{
+  const[o,r]=target(now);
+  open+=(o-open)*.45;round+=(r-round)*.3;
+  const ry=1.5+open*10.5,rx=12-round*4+open*1.5;
+  mo.setAttribute('ry',ry);mo.setAttribute('rx',rx);mc.setAttribute('ry',ry);mc.setAttribute('rx',rx);
+  if(!reduce){
+    const t=now/1000,talk=mouth&&playing?1:0;
+    head.setAttribute('transform',`rotate(${(Math.sin(t*1.7)*1.4+talk*Math.sin(t*3.1)*1.6).toFixed(2)} 130 232) translate(0 ${(Math.sin(t*1.9)*1.2-open*1.4+Math.sin(Math.max(0,1-(now-gestT)/1200)*Math.PI*2)*3).toFixed(2)})`);
+    body.setAttribute('transform',`translate(0 ${(Math.sin(t*1.9)*.8).toFixed(2)})`);
+    const g=Math.max(0,1-(now-gestT)/1200),gs=Math.sin(g*Math.PI);
+    brows.setAttribute('transform',`translate(0 ${(-open*3-gs*5).toFixed(2)})`);
+  }
+  if(now>nextBlink){blinkT=now;nextBlink=now+2200+Math.random()*3200}
+  const b=now-blinkT<140?.1:1;
+  eyes.setAttribute('transform',`translate(0 ${153*(1-b)}) scale(1 ${b})`);
+  requestAnimationFrame(frame);
+};
+requestAnimationFrame(frame);
+let gestT=-1e4;const gesture=()=>{gestT=performance.now()};
+
+/* ===== Selector de voz (temporal, para elegir la definitiva) ===== */
+if(ORDEN.length>1){
+  $('voces').innerHTML='<small>Elige la voz que más te guste (este selector es temporal):</small>'+ORDEN.map(v=>`<button role="radio" data-v="${v}" aria-checked="${v===vid}">${VOCES[v].nombre}</button>`).join('');
+  $('voces').addEventListener('click',e=>{
+    const b=e.target.closest('[data-v]');if(!b)return;
+    vid=b.dataset.v;VOZ=VOCES[vid];try{localStorage.setItem('agsie-voz',vid)}catch(err){}
+    $('voces').querySelectorAll('[data-v]').forEach(x=>x.setAttribute('aria-checked',x===b));
+    $('start').hidden=true;stopAll();k=0;playing=true;say();
+  });
+}
+
+/* ===== Interfaz ===== */
 $('segs').innerHTML=ESCENAS.map((e,n)=>`<button class="seg" data-n="${n}" aria-label="Ir a ${e.c}"><i><b></b></i></button>`).join('');
 $('chaps').innerHTML=ESCENAS.map((e,n)=>`<button data-n="${n}" aria-current="false"><span>${n+1} de ${ESCENAS.length}</span>${e.c}</button>`).join('');
 const segs=[...document.querySelectorAll('.seg b')],chaps=[...document.querySelectorAll('#chaps button')];
@@ -351,7 +480,6 @@ const paint=()=>{
   $('narr').classList.toggle('talking',playing&&voiceOn);
 };
 
-/* Número que sube en la escena del resultado */
 const countUp=()=>{
   const el=$('num'),to=42.76;
   if(reduce){el.textContent='$42.76';return}
@@ -360,30 +488,44 @@ const countUp=()=>{
   requestAnimationFrame(step);
 };
 
-const stopAll=()=>{run++;clearTimeout(timer);if(synth)synth.cancel();if(audio){audio.pause();audio=null}};
+const stopAll=()=>{run++;clearTimeout(timer);if(synth)synth.cancel();if(cur){cur.pause();cur=null}talkStop()};
 
 const advance=tok=>{
   if(tok!==run||!playing)return;
+  talkStop();
   k++;
-  if(k<ESCENAS[i].s.length){paint();say();return}
-  if(i<ESCENAS.length-1){timer=setTimeout(()=>{if(tok===run&&playing)go(i+1)},700)}
+  if(k<ESCENAS[i].s.length){paint();timer=setTimeout(()=>{if(tok===run&&playing)say()},250);return}
+  if(i<ESCENAS.length-1){timer=setTimeout(()=>{if(tok===run&&playing)go(i+1)},800)}
   else{playing=false;k=ESCENAS[i].s.length-1;paint()}
 };
 
+/* Sin voz: la boca se mueve con el texto y el subtítulo avanza por tiempo */
+const silent=tok=>{const t=ESCENAS[i].s[k];talkText(t);timer=setTimeout(()=>advance(tok),Math.max(2600,t.length*MS))};
+
 const say=()=>{
-  const tok=++run,text=ESCENAS[i].s[k],e=ESCENAS[i];
+  const tok=++run,text=ESCENAS[i].s[k],key=`${i}-${k}`;
   paint();
-  if(voiceOn&&e.audio&&k===0){ // AUDIO GRABADO: un archivo por escena
-    audio=new Audio(e.audio);audio.onended=()=>{k=e.s.length-1;advance(tok)};audio.play().catch(()=>{});return;
+  if(k===0)gesture();
+  if(voiceOn&&VOZ&&VOZ.files[key]){
+    const a=new Audio(VOZ.files[key]);cur=a;
+    mouth={env:VOZ.env[key]||'',audio:a,fps:VOZ.fps};
+    a.onended=()=>{if(cur===a)cur=null;advance(tok)};
+    a.onerror=()=>{if(tok===run)silent(tok)};
+    a.play().catch(()=>{if(tok===run)silent(tok)});
+    const nk=k+1<ESCENAS[i].s.length?`${i}-${k+1}`:`${i+1}-0`;  // precarga la siguiente frase
+    if(VOZ.files[nk])new Audio(VOZ.files[nk]).preload='auto';
+    return;
   }
   if(voiceOn&&synth&&voice){
     const u=new SpeechSynthesisUtterance(text);
-    u.voice=voice;u.lang=voice.lang;u.rate=.96;u.pitch=1;
+    u.voice=voice;u.lang=voice.lang;u.rate=.96;
+    u.onstart=()=>{if(tok===run)talkText(text)};
+    u.onboundary=e=>{if(tok===run&&mouth&&mouth.vis)mouth.t0=performance.now()-e.charIndex*MS};
     u.onend=()=>advance(tok);u.onerror=()=>advance(tok);
     synth.speak(u);
-  }else{
-    timer=setTimeout(()=>advance(tok),Math.max(2600,text.length*62));
+    return;
   }
+  silent(tok);
 };
 
 const go=n=>{
@@ -391,10 +533,23 @@ const go=n=>{
   if(i===5)countUp();
   if(playing)say();else paint();
 };
-const play=()=>{$('start').hidden=true;playing=true;if(k>=ESCENAS[i].s.length-1&&i===ESCENAS.length-1&&!synth?.speaking){i=0;k=0}if(i===5&&k===0)countUp();say()};
-const pause=()=>{playing=false;stopAll();paint()};
+const play=()=>{
+  $('start').hidden=true;playing=true;
+  if(cur&&cur.paused){ // reanudar el audio donde iba
+    const tok=++run,a=cur;a.onended=()=>{if(cur===a)cur=null;advance(tok)};
+    a.play().catch(()=>silent(tok));paint();return;
+  }
+  if(i===ESCENAS.length-1&&k===ESCENAS[i].s.length-1&&!cur){i=0;k=0}
+  if(i===5&&k===0)countUp();
+  say();
+};
+const pause=()=>{
+  playing=false;run++;clearTimeout(timer);if(synth)synth.cancel();
+  if(cur)cur.pause();else talkStop();
+  paint();
+};
 
-$('bigplay').addEventListener('click',()=>{i=0;k=0;play()});
+$('bigplay').addEventListener('click',()=>{stopAll();i=0;k=0;play()});
 $('play').addEventListener('click',()=>playing?pause():play());
 $('prev').addEventListener('click',()=>{$('start').hidden=true;go(i-1)});
 $('next').addEventListener('click',()=>{$('start').hidden=true;go(i+1)});
@@ -404,7 +559,7 @@ $('voice').addEventListener('click',()=>{
   voiceOn=!voiceOn;
   $('voice').setAttribute('aria-pressed',voiceOn);$('voice').setAttribute('aria-label',voiceOn?'Voz activada':'Voz apagada');
   $('wave').style.display=voiceOn?'':'none';
-  if(playing){stopAll();say()}else paint();
+  if(playing){stopAll();say()}else{if(cur){cur.pause();cur=null}paint()}
 });
 addEventListener('keydown',e=>{
   if(e.target.closest('a,button,input,textarea,select'))return;
@@ -412,7 +567,7 @@ addEventListener('keydown',e=>{
   if(e.key==='ArrowRight')go(i+1);
   if(e.key==='ArrowLeft')go(i-1);
 });
-addEventListener('pagehide',()=>synth&&synth.cancel());
+addEventListener('pagehide',()=>{if(synth)synth.cancel();if(cur)cur.pause()});
 paint();
 }
 </script>
