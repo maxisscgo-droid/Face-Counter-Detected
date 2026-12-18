@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AG-SIE Sistema Integral de Engorda</title>
+<meta name="claude:search" content="Landing page de AG-SIE, un sistema integral de engorda y asesoría operativa para corrales de engorda en México. El visitante ve un amanecer ilustrado de corral con el flujo pre-folio, báscula, planta y comederos, mueve un simulador de costo por kilo ganado con merma, recorre los módulos y arma un mensaje de WhatsApp para pedir demo. Estilo oscuro verde campo con acentos cobre, tipo sitio SaaS AgTech.">
+<!--
+  ============================================================
+  AG-SIE · Prototipo de landing (un solo archivo)
+  ------------------------------------------------------------
+  Componentes (en orden dentro del <body>):
+    <Navbar>         header.nav
+    <Hero>           #inicio        (escena SVG + flujo interactivo)
+    <Diferenciador>  #diferenciador (comparativa + simulador)
+    <Modulos>        #modulos       (tabs con pantallas simuladas)
+    <Proceso>        #proceso       (un día en el corral)
+    <Prueba>         #prueba        (formulario -> WhatsApp)
+    <FAQ>            #faq
+    <Footer>
+    <ModalProbar>    #modal         (recorrido guiado / acceso de prueba)
+    <TourBar>        #tour
+  CONFIGURACIÓN: busca "CONFIG" en el <script> del final para
+  poner el número real de WhatsApp.
+  CAPTURAS REALES: busca "CAPTURA" para saber dónde reemplazar
+  las pantallas simuladas por imágenes limpias del sistema.
+  ============================================================
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.16"></script>
+<script>
+tailwind.config={theme:{extend:{
+  colors:{base:'#0c1410',panel:'#131f19',panel2:'#18271f',line:'#26392e',ink:'#edf1ea',muted:'#a9b6ac',campo:'#38c47c',campo2:'#1f8f56',cobre:'#e3923f',cobre2:'#f2b36b'},
+  fontFamily:{head:['"Barlow Condensed"','Arial Narrow','sans-serif'],body:['Barlow','system-ui','sans-serif']},
+  maxWidth:{site:'1240px'}
+}}}
+</script>
+<style>
+:root{color-scheme:dark;--bg:#0c1410;--ink:#edf1ea}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;line-height:1.05;letter-spacing:0}
+h1{font-size:clamp(36px,5vw,56px)}
+h2{font-size:clamp(32px,4vw,48px)}
+.band{padding-block:clamp(48px,7vw,96px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+.lede{font-size:clamp(17px,1.6vw,19px);color:#c5d0c7;max-width:62ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:46px;padding:0 1.2rem;border-radius:12px;font-weight:600;transition:transform .15s,background .2s,box-shadow .2s;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn:active{transform:translateY(1px)}
+.btn-wa{background:#38c47c;color:#06140c}
+.btn-wa:hover{background:#4fd690;box-shadow:0 8px 24px -10px #38c47c}
+.btn-ghost{border:1.5px solid #e3923f;color:#f2b36b}
+.btn-ghost:hover{background:#e3923f1f}
+:focus-visible{outline:3px solid #f2b36b;outline-offset:3px;border-radius:8px}
+.card{background:#131f19;border:1px solid #26392e;border-radius:18px}
+input[type=range]{width:100%;accent-color:#38c47c;height:44px}
+input[type=text],select,textarea{width:100%;font-size:16px;background:#0f1914;border:1px solid #2d4236;border-radius:10px;color:#edf1ea;padding:.7rem .8rem;min-height:46px}
+textarea{line-height:1.45}
+label{font-size:15px}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip span{display:inline-flex;align-items:center;min-height:44px;padding:0 1rem;border:1.5px solid #2d4236;border-radius:999px;cursor:pointer;transition:.15s}
+.chip input:checked+span{background:#38c47c;color:#06140c;border-color:#38c47c;font-weight:600}
+.chip input:focus-visible+span{outline:3px solid #f2b36b;outline-offset:2px}
+.tab{min-height:48px;padding:.6rem 1rem;border-radius:12px;text-align:left;border:1px solid transparent;color:#a9b6ac;transition:.15s}
+.tab[aria-selected=true]{background:#18271f;border-color:#38c47c;color:#edf1ea}
+.tab:hover{color:#edf1ea}
+.win{background:#0a110d;border:1px solid #26392e;border-radius:14px;overflow:hidden;box-shadow:0 30px 60px -30px #000}
+.win-bar{display:flex;align-items:center;gap:.5rem;padding:.6rem .9rem;border-bottom:1px solid #26392e;font-size:14px;color:#a9b6ac}
+.win-bar i{width:10px;height:10px;border-radius:50%;background:#26392e;display:inline-block}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font-weight:600;color:#a9b6ac;text-align:left;padding:.55rem .7rem;border-bottom:1px solid #26392e}
+td{padding:.55rem .7rem;border-bottom:1px solid #1b2a22}
+.ok{color:#38c47c}.warn{color:#f2b36b}
+.scroll{overflow-x:auto}
+.node{cursor:pointer}
+.node circle.ring{transition:r .25s,opacity .25s}
+.node.on circle.ring{r:17;opacity:1}
+.flow-line{stroke-dasharray:6 8;animation:dash 1.4s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-28}}
+.tl-btn[aria-current=true]{background:#18271f;border-color:#e3923f}
+.tl-btn[aria-current=true] .dot{background:#e3923f}
+details summary{cursor:pointer;list-style:none;min-height:44px}
+details summary::-webkit-details-marker{display:none}
+details[open] .plus{transform:rotate(45deg)}
+.plus{transition:transform .2s}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid #1b2a22}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:#a9b6ac}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body class="font-body">
+
+<!-- ======================= <Navbar> ======================= -->
+<header class="nav sticky top-0 z-40 border-b border-line bg-base/90 backdrop-blur">
+  <div class="wrap flex items-center gap-4 px-4 sm:px-6 h-[68px]">
+    <a href="#inicio" class="flex items-center gap-2 shrink-0" aria-label="AG-SIE inicio">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#38c47c"/><path d="M7 22a10 10 0 0 1 20 0" fill="none" stroke="#06140c" stroke-width="3" stroke-linecap="round"/><path d="M17 22l6-7" stroke="#06140c" stroke-width="3" stroke-linecap="round"/><circle cx="17" cy="22" r="2.6" fill="#06140c"/></svg>
+      <span class="font-head text-2xl font-bold">AG-SIE</span>
+    </a>
+    <nav class="hidden lg:flex items-center gap-6 ml-6 text-[15px] text-muted" aria-label="Secciones">
+      <a class="hover:text-ink" href="#modulos">Módulos</a>
+      <a class="hover:text-ink" href="#diferenciador">Diferenciador</a>
+      <a class="hover:text-ink" href="#proceso">Proceso</a>
+      <a class="hover:text-ink" href="#prueba">Prueba</a>
+      <a class="hover:text-ink" href="#faq">Preguntas</a>
+    </nav>
+    <div class="ml-auto flex items-center gap-2">
+      <span class="hidden sm:block"><button class="btn btn-ghost" data-open-modal>Probar sistema</button></span>
+      <a class="btn btn-wa" data-wa="default" href="#prueba" target="_blank" rel="noopener">Demo por WhatsApp</a>
+      <span class="lg:hidden"><button id="menu-btn" class="btn px-3 border border-line" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú">
+        <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 6h16M3 11h16M3 16h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button></span>
+    </div>
+  </div>
+  <nav id="menu" class="hidden lg:hidden border-t border-line px-4 pb-4" aria-label="Secciones móvil">
+    <div class="grid gap-1 pt-2 text-[17px]">
+      <a class="py-3" href="#modulos">Módulos</a>
+      <a class="py-3" href="#diferenciador">Diferenciador</a>
+      <a class="py-3" href="#proceso">Proceso</a>
+      <a class="py-3" href="#prueba">Prueba</a>
+      <a class="py-3" href="#faq">Preguntas</a>
+      <button class="btn btn-ghost mt-2" data-open-modal>Probar sistema</button>
+    </div>
+  </nav>
+</header>
+
+<main>
+<!-- ======================= <Hero> ======================= -->
+<section id="inicio" class="band relative overflow-hidden" style="background:radial-gradient(120% 80% at 85% 10%,#2a2416 0%,#0c1410 55%)">
+  <div class="wrap grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)] gap-10 lg:gap-14 items-center">
+    <div>
+      <p class="text-cobre2 font-semibold mb-4">Sistema Integral de Engorda + asesoría operativa</p>
+      <h1 class="font-bold">Controla tu engorda kilo por kilo: lo que comen, lo que ganan y lo que te cuesta.</h1>
+      <p class="lede mt-5">AG-SIE junta en un solo sistema la recepción, la báscula, la planta de alimentos, la lectura de comederos, la salud y el inventario de tu corral. Y te acompañamos para que esos datos se vuelvan decisiones. Funciona en el corral aunque no haya señal.</p>
+      <div class="flex flex-wrap gap-3 mt-7">
+        <a class="btn btn-wa text-[17px]" data-wa="default" href="#prueba" target="_blank" rel="noopener">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1.1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.2-.3-.2-.5-.3Z"/></svg>
+          Agendar demo por WhatsApp</a>
+        <button class="btn btn-ghost text-[17px]" data-open-modal>Probar el sistema</button>
+      </div>
+      <!-- Métricas conceptuales: no son resultados de clientes -->
+      <div class="mt-9">
+        <p class="text-sm text-muted mb-3">Enfoque del sistema</p>
+        <dl class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="card p-4"><dt class="font-head text-[26px] font-bold text-campo leading-tight">Un solo hilo</dt><dd class="text-[15px] text-muted mt-1">Del pre-folio a la conversión, sin volver a capturar.</dd></div>
+          <div class="card p-4"><dt class="font-head text-[26px] font-bold text-campo leading-tight">2 servicios al día</dt><dd class="text-[15px] text-muted mt-1">Lectura de comederos y ajuste de ración por corral.</dd></div>
+          <div class="card p-4"><dt class="font-head text-[26px] font-bold text-campo leading-tight">Sin señal</dt><dd class="text-[15px] text-muted mt-1">Se captura en el corral y se sincroniza después.</dd></div>
+        </dl>
+      </div>
+    </div>
+
+    <!-- Visual: escena de corral al amanecer con el flujo del sistema -->
+    <div class="card overflow-hidden" style="background:#0f1a14">
+      <svg id="scene" viewBox="0 0 640 420" class="block w-full h-auto" role="img" aria-label="Corral de engorda al amanecer: jaula en báscula, planta de alimentos y comederos, conectados por el flujo de AG-SIE">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f1d17"/><stop offset=".5" stop-color="#4b3a24"/><stop offset=".78" stop-color="#e39a4a"/></linearGradient>
+          <radialGradient id="glow"><stop offset="0" stop-color="#ffd58a" stop-opacity=".75"/><stop offset="1" stop-color="#ffd58a" stop-opacity="0"/></radialGradient>
+          <linearGradient id="silo" x1="0" x2="1"><stop offset="0" stop-color="#6e7a72"/><stop offset=".7" stop-color="#c3cbc2"/><stop offset="1" stop-color="#e9d2a8"/></linearGradient>
+          <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2a1d"/><stop offset="1" stop-color="#121b15"/></linearGradient>
+          <symbol id="cow" viewBox="0 0 64 42">
+            <path d="M14 14c4-5 14-7 26-6 12 1 20 4 21 12 1 6-2 9-6 10v10h-5v-9H26v9h-5V29c-3-1-5-3-6-5l-6 4c-3 2-8 1-8-3 0-3 2-6 5-8z" fill="currentColor"/>
+            <path d="M40 9c10 1 19 4 20 11 0 2-1 4-2 5-1-6-8-11-18-12z" fill="#fff" opacity=".22"/>
+            <path d="M8 18l-4-4 5 1z" fill="currentColor"/>
+          </symbol>
+        </defs>
+        <rect width="640" height="420" fill="url(#sky)"/>
+        <circle cx="480" cy="236" r="110" fill="url(#glow)"/>
+        <circle cx="480" cy="236" r="38" fill="#f8c977"/>
+        <path d="M0 246C80 220 160 236 240 226 330 212 400 240 480 230 560 220 600 234 640 228V420H0Z" fill="#5a4a30" opacity=".75"/>
+        <path d="M0 268C120 250 220 266 320 258 430 248 520 270 640 256V420H0Z" fill="#3a3524"/>
+        <path d="M0 292C160 282 320 290 640 282V420H0Z" fill="url(#ground)"/>
+        <!-- Planta de alimentos -->
+        <g>
+          <ellipse cx="62" cy="162" rx="20" ry="7" fill="#d9ddd3"/><rect x="42" y="162" width="40" height="128" fill="url(#silo)"/>
+          <ellipse cx="108" cy="176" rx="18" ry="6" fill="#d9ddd3"/><rect x="90" y="176" width="36" height="114" fill="url(#silo)"/>
+          <path d="M42 175h40M42 205h40M42 235h40M42 265h40M90 205h36M90 235h36M90 265h36" stroke="#5d675f" stroke-width="1.2" opacity=".6"/>
+          <path d="M132 220l38-18 38 18v70h-76z" fill="#2c2b22"/><path d="M170 202l38 18v70h-38z" fill="#4b4431"/>
+          <rect x="146" y="246" width="18" height="44" fill="#151a14"/><rect x="182" y="236" width="14" height="12" fill="#f2b36b" opacity=".85"/>
+          <path d="M126 186L170 212" stroke="#8b927f" stroke-width="4"/>
+        </g>
+        <!-- Corral: cerco -->
+        <g stroke="#6a5a40" stroke-width="3">
+          <path d="M150 316H470M150 334H470"/><path d="M150 308v74M230 308v74M310 308v74M390 308v74M470 308v74"/>
+        </g>
+        <!-- Ganado -->
+        <use href="#cow" x="170" y="318" width="64" height="42" color="#2b1c13"/>
+        <use href="#cow" x="222" y="324" width="60" height="40" color="#d9cdb6"/>
+        <use href="#cow" x="276" y="320" width="64" height="42" color="#4a2e1d"/>
+        <use href="#cow" x="332" y="326" width="58" height="38" color="#1a1512"/>
+        <use href="#cow" x="384" y="320" width="62" height="41" color="#8a5a35"/>
+        <!-- Comedero -->
+        <rect x="140" y="370" width="340" height="22" rx="3" fill="#6e716a"/>
+        <rect x="140" y="370" width="340" height="5" fill="#a5a89f"/>
+        <path d="M150 370c30-6 60-6 90 0s60 4 90 0 70-6 140 0" fill="#d79a46"/>
+        <rect x="140" y="392" width="340" height="7" fill="#000" opacity=".25"/>
+        <!-- Báscula y jaula ganadera -->
+        <rect x="408" y="296" width="36" height="34" fill="#2f342c"/><rect x="414" y="303" width="24" height="12" fill="#f2b36b" opacity=".9"/>
+        <rect x="454" y="330" width="182" height="9" fill="#545a50"/>
+        <g>
+          <rect x="468" y="276" width="116" height="46" rx="3" fill="#7a8077"/>
+          <path d="M478 282v34M490 282v34M502 282v34M514 282v34M526 282v34M538 282v34M550 282v34M562 282v34M574 282v34" stroke="#3a3f37" stroke-width="3"/>
+          <rect x="468" y="276" width="116" height="4" fill="#c7ccc1"/>
+          <path d="M588 292h22l14 14v16h-36z" fill="#b8492b"/><path d="M596 296h12l9 9h-21z" fill="#f6d7a4" opacity=".8"/>
+          <circle cx="490" cy="328" r="8" fill="#151a14"/><circle cx="560" cy="328" r="8" fill="#151a14"/><circle cx="610" cy="328" r="8" fill="#151a14"/>
+        </g>
+        <!-- Flujo del sistema -->
+        <path id="flowPath" class="flow-line" d="M560 262C520 238 470 268 426 290C360 240 240 150 108 168C130 300 220 352 300 368" fill="none" stroke="#38c47c" stroke-width="3" opacity=".9"/>
+        <circle id="flowDot" r="6" fill="#eafff3"><animateMotion dur="5s" repeatCount="indefinite"><mpath href="#flowPath"/></animateMotion></circle>
+        <g id="nodes" font-family="Barlow, sans-serif" font-size="15" font-weight="600"></g>
+      </svg>
+      <div class="p-5 border-t border-line">
+        <div id="flow-tabs" class="grid grid-cols-2 sm:grid-cols-4 gap-2" role="tablist" aria-label="Flujo del sistema"></div>
+        <div class="mt-4 min-h-[96px]" aria-live="polite">
+          <p id="flow-title" class="font-head text-2xl font-bold">Pre-folio</p>
+          <p id="flow-text" class="text-muted mt-1"></p>
+          <p id="flow-data" class="mt-2 text-[15px] text-cobre2 font-semibold"></p>
+        </div>
+        <p class="text-[13px] text-muted mt-2">Datos simulados de ejemplo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= <Diferenciador> ======================= -->
+<section id="diferenciador" class="band bg-panel border-y border-line">
+  <div class="wrap">
+    <h2 class="font-bold max-w-[22ch]">La utilidad de una engorda se gana o se pierde entre la comida y el peso.</h2>
+    <p class="lede mt-4">Cuando cada área anota en su propio lado, nadie ve cuánto costó de verdad cada kilo. AG-SIE amarra todo al lote, desde que el ganado sale de origen hasta que se vende.</p>
+
+    <div class="grid md:grid-cols-2 gap-5 mt-10">
+      <div class="card p-6" style="background:#1a1714;border-color:#3a2f24">
+        <h3 class="text-2xl font-bold">Operación fragmentada</h3>
+        <p class="text-muted text-[15px] mt-1">Así se trabaja en muchos corrales.</p>
+        <ol id="frag" class="mt-5 grid gap-2"></ol>
+      </div>
+      <div class="card p-6" style="border-color:#2e5a40">
+        <h3 class="text-2xl font-bold">Flujo integrado AG-SIE</h3>
+        <p class="text-muted text-[15px] mt-1">Cada dato nace una vez y sigue al lote.</p>
+        <ol id="integ" class="mt-5 grid gap-2"></ol>
+      </div>
+    </div>
+
+    <!-- Mini-simulador educativo -->
+    <div class="mt-14 grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-6" id="simulador">
+      <div class="card p-6">
+        <h3 class="text-3xl font-bold">Simulador: ¿cuánto te cuesta cada kilo ganado?</h3>
+        <p class="text-muted mt-2 text-[15px]">Mueve los valores de tu operación. Es una estimación educativa del costo de alimentación, no una cotización.</p>
+        <div id="sim-inputs" class="mt-5 grid gap-1"></div>
+      </div>
+      <div class="card p-6 flex flex-col" style="background:#0f1a14">
+        <p class="text-muted">Costo de alimento por kilo ganado, sobre el peso que pagaste</p>
+        <p class="font-head font-bold text-campo leading-none mt-2" style="font-size:clamp(56px,8vw,88px)"><span id="o-real">$0</span><span class="text-2xl text-muted font-body font-medium"> MXN/kg</span></p>
+        <div class="mt-6 grid gap-3">
+          <div>
+            <div class="flex justify-between text-[15px]"><span>Sin contar la merma</span><b id="o-ckg"></b></div>
+            <div class="h-3 rounded bg-line mt-1"><div id="b-sin" class="h-3 rounded bg-muted"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-[15px]"><span>Contando la merma de traslado</span><b id="o-real2" class="text-campo"></b></div>
+            <div class="h-3 rounded bg-line mt-1"><div id="b-con" class="h-3 rounded bg-campo"></div></div>
+          </div>
+        </div>
+        <dl class="grid grid-cols-2 gap-4 mt-7">
+          <div><dt class="text-muted text-[14px]">Merma de traslado</dt><dd class="font-head text-3xl font-bold" id="o-merma"></dd></div>
+          <div><dt class="text-muted text-[14px]">Conversión (tal como ofrecido)</dt><dd class="font-head text-3xl font-bold" id="o-conv"></dd></div>
+          <div><dt class="text-muted text-[14px]">Días para recuperar la merma</dt><dd class="font-head text-3xl font-bold" id="o-dias"></dd></div>
+          <div><dt class="text-muted text-[14px]">Costo de la merma en el lote</dt><dd class="font-head text-3xl font-bold text-cobre2" id="o-lote"></dd></div>
+        </dl>
+        <p class="text-[13px] text-muted mt-auto pt-6">Fórmula: alimento por cabeza (consumo × costo × días) entre kilos ganados. "Sobre el peso pagado" descuenta los kilos de merma. Valores iniciales de ejemplo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= <Modulos> ======================= -->
+<section id="modulos" class="band">
+  <div class="wrap">
+    <h2 class="font-bold">Cuatro módulos, un mismo lote.</h2>
+    <p class="lede mt-4">Usa los que necesites hoy. Todos comparten el mismo hilo de información.</p>
+    <div class="grid lg:grid-cols-[minmax(0,320px)_minmax(0,1fr)] gap-6 mt-10">
+      <div id="mod-tabs" class="grid gap-2 content-start" role="tablist" aria-label="Módulos de AG-SIE"></div>
+      <div id="mod-panel" role="tabpanel" class="grid xl:grid-cols-[minmax(0,.8fr)_minmax(0,1.2fr)] gap-6 items-start"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= <Proceso> ======================= -->
+<section id="proceso" class="band bg-panel border-y border-line">
+  <div class="wrap">
+    <h2 class="font-bold">Un día en el corral, sin perder el hilo.</h2>
+    <p class="lede mt-4">Del primer recorrido de comederos a la junta de la tarde. Toca cada hora para ver quién captura y qué ve el dueño.</p>
+    <div class="grid md:grid-cols-[minmax(0,320px)_minmax(0,1fr)] gap-6 mt-10">
+      <ol id="tl-list" class="grid gap-2"></ol>
+      <div id="tl-detail" class="card p-6 md:p-8 self-start md:sticky md:top-24" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= <Prueba + WhatsApp> ======================= -->
+<section id="prueba" class="band" style="background:linear-gradient(180deg,#0c1410,#13241a)">
+  <div class="wrap grid lg:grid-cols-[minmax(0,.9fr)_minmax(0,1.1fr)] gap-10">
+    <div>
+      <h2 class="font-bold">Cuéntanos de tu engorda y te armamos la demo.</h2>
+      <p class="lede mt-4">Llena lo que quieras: el mensaje para WhatsApp se escribe solo y lo puedes editar antes de enviarlo. Si quieres probar el sistema, marca "Acceso de prueba".</p>
+      <ul class="mt-8 grid gap-4 text-[17px]">
+        <li class="flex gap-3"><span class="mt-2 w-2.5 h-2.5 rounded-full bg-campo shrink-0"></span>Demo en vivo con tu tipo de operación: corral propio, maquila o asesoría.</li>
+        <li class="flex gap-3"><span class="mt-2 w-2.5 h-2.5 rounded-full bg-campo shrink-0"></span>Revisamos tu forma actual de capturar báscula, planta y comederos.</li>
+        <li class="flex gap-3"><span class="mt-2 w-2.5 h-2.5 rounded-full bg-campo shrink-0"></span>Te decimos qué módulos te convienen primero.</li>
+      </ul>
+    </div>
+    <form id="lead" class="card p-6 grid gap-5" novalidate>
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div><label for="f-nombre" class="block mb-1">Tu nombre</label><input id="f-nombre" type="text" autocomplete="name" placeholder="Ej. Juan Pérez"></div>
+        <div><label for="f-rancho" class="block mb-1">Rancho o empresa (opcional)</label><input id="f-rancho" type="text" placeholder="Ej. Engorda El Mezquite"></div>
+        <div><label for="f-estado" class="block mb-1">Estado</label><select id="f-estado"></select></div>
+        <div><label for="f-cabezas" class="block mb-1">Cabezas en corral (aprox.)</label>
+          <select id="f-cabezas"><option value="">Prefiero no decir</option><option>Menos de 500</option><option>500 a 2,000</option><option>2,000 a 5,000</option><option>Más de 5,000</option></select></div>
+      </div>
+      <fieldset>
+        <legend class="mb-2">Tipo de operación</legend>
+        <div class="flex flex-wrap gap-2" id="f-ops"></div>
+      </fieldset>
+      <fieldset>
+        <legend class="mb-2">Me interesa</legend>
+        <div class="flex flex-wrap gap-2" id="f-ints"></div>
+      </fieldset>
+      <div>
+        <div class="flex items-center justify-between mb-1"><label for="f-msg">Mensaje para WhatsApp</label><button type="button" id="f-regen" class="text-[14px] text-cobre2 underline min-h-[44px] px-2">Volver a armar</button></div>
+        <textarea id="f-msg" rows="6"></textarea>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <a id="f-send" class="btn btn-wa text-[17px] grow sm:grow-0" href="#" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+        <button type="button" id="f-copy" class="btn border border-line">Copiar mensaje</button>
+        <span id="f-status" class="self-center text-[14px] text-muted" aria-live="polite"></span>
+      </div>
+      <p class="text-[13px] text-muted -mt-2">Se abre WhatsApp con tu mensaje. Si no se abre, escríbenos al <span class="wa-num"></span>.</p>
+    </form>
+  </div>
+</section>
+
+<!-- ======================= <FAQ> ======================= -->
+<section id="faq" class="band">
+  <div class="wrap grid lg:grid-cols-[minmax(0,.7fr)_minmax(0,1.3fr)] gap-10">
+    <div>
+      <h2 class="font-bold">Preguntas de corral.</h2>
+      <p class="lede mt-4">Lo que nos preguntan dueños, gerentes y nutriólogos antes de la demo.</p>
+      <a class="btn btn-wa mt-6" data-wa="faq" href="#prueba" target="_blank" rel="noopener">Tengo otra pregunta</a>
+    </div>
+    <div id="faq-list" class="grid gap-3"></div>
+  </div>
+</section>
+</main>
+
+<!-- ======================= <Footer> ======================= -->
+<footer class="band border-t border-line bg-panel">
+  <div class="wrap grid md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)_minmax(0,1fr)] gap-8">
+    <div>
+      <p class="font-head text-3xl font-bold">AG-SIE</p>
+      <p class="text-muted mt-2 max-w-[48ch]">Sistema Integral de Engorda con asesoría operativa, pensado para la engorda intensiva en México.</p>
+      <p class="text-[13px] text-muted mt-5 max-w-[60ch]">Las pantallas, cifras y escenarios de esta página son demostrativos y simulados. No corresponden a clientes, proveedores ni operaciones reales.</p>
+    </div>
+    <div>
+      <p class="font-semibold mb-3">Accesos rápidos</p>
+      <ul class="grid gap-2 text-muted"><li><a class="hover:text-ink" href="#modulos">Módulos</a></li><li><a class="hover:text-ink" href="#simulador">Simulador comida-peso</a></li><li><a class="hover:text-ink" href="#proceso">Un día en el corral</a></li><li><a class="hover:text-ink" href="#faq">Preguntas</a></li></ul>
+    </div>
+    <div>
+      <p class="font-semibold mb-3">Contacto</p>
+      <p class="text-muted">WhatsApp: <span class="wa-num"></span></p>
+      <a class="btn btn-wa mt-4" data-wa="default" href="#prueba" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+      <p class="text-[13px] text-muted mt-6">© <span id="yr"></span> AG-SIE</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Botón flotante de WhatsApp (móvil) -->
+<div class="fixed bottom-4 right-4 z-30 sm:hidden"><a class="btn btn-wa shadow-lg rounded-full px-5" data-wa="default" href="#prueba" target="_blank" rel="noopener" aria-label="Demo por WhatsApp">WhatsApp</a></div>
+
+<!-- ======================= <ModalProbar> ======================= -->
+<div id="modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="absolute inset-0 bg-black/70" data-close></div>
+  <div class="relative card w-full max-w-[720px] p-6 md:p-8" style="background:#131f19">
+    <button class="absolute top-3 right-3 btn px-3" data-close aria-label="Cerrar">
+      <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <h2 id="modal-title" class="font-bold text-4xl pr-10">Prueba AG-SIE</h2>
+    <p class="text-muted mt-2">Elige cómo quieres conocer el sistema.</p>
+    <div class="grid sm:grid-cols-2 gap-4 mt-6">
+      <div class="card p-5 flex flex-col" style="background:#0f1a14">
+        <h3 class="text-2xl font-bold">Recorrido guiado</h3>
+        <p class="text-muted text-[15px] mt-1 mb-5">Dos minutos por los cuatro módulos y un día en el corral, con pantallas de ejemplo.</p>
+        <button id="tour-start" class="btn btn-ghost mt-auto">Empezar recorrido</button>
+      </div>
+      <div class="card p-5 flex flex-col" style="background:#0f1a14">
+        <h3 class="text-2xl font-bold">Acceso de prueba</h3>
+        <p class="text-muted text-[15px] mt-1 mb-5">Te damos un usuario con datos de demostración para que lo uses tú mismo.</p>
+        <button id="trial-go" class="btn btn-wa mt-auto">Solicitar acceso</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================= <TourBar> ======================= -->
+<div id="tour" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 hidden w-[min(560px,calc(100%-32px))] card p-4 shadow-2xl" style="background:#18271f;border-color:#e3923f" role="status">
+  <p class="text-[14px] text-cobre2" id="tour-step"></p>
+  <p class="font-semibold mt-1" id="tour-text"></p>
+  <div class="flex gap-2 mt-3 justify-end">
+    <button id="tour-exit" class="btn border border-line">Salir</button>
+    <button id="tour-next" class="btn btn-wa">Siguiente</button>
+  </div>
+</div>
+
+<script>
+{
+/* ============================================================
+   CONFIG · Cambia aquí el número real de WhatsApp
+   Formato internacional sin "+" ni espacios. México: 52 + 10 dígitos
+   (ej. 5213312345678 o 523312345678).
+   ============================================================ */
+const CONFIG={
+  WA_NUMBER:'5210000000000',              // <-- PON AQUÍ EL NÚMERO REAL
+  WA_DISPLAY:'+52 000 000 0000 (ejemplo)', // <-- texto visible del número
+  MSG_DEFAULT:'Hola, me interesa agendar una demo de AG-SIE (Sistema Integral de Engorda). ¿Me pueden contactar?',
+  MSG_FAQ:'Hola, tengo una pregunta sobre AG-SIE:'
+};
+const $=id=>document.getElementById(id);
+const waLink=msg=>`https://wa.me/${CONFIG.WA_NUMBER}?text=${encodeURIComponent(msg)}`;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const money=n=>'$'+Math.round(n).toLocaleString('es-MX');
+const money2=n=>'$'+n.toLocaleString('es-MX',{minimumFractionDigits:2,maximumFractionDigits:2});
+
+document.querySelectorAll('[data-wa]').forEach(a=>a.href=waLink(a.dataset.wa==='faq'?CONFIG.MSG_FAQ:CONFIG.MSG_DEFAULT));
+document.querySelectorAll('.wa-num').forEach(s=>s.textContent=CONFIG.WA_DISPLAY);
+$('yr').textContent=new Date().getFullYear();
+
+/* ---------- <Navbar> menú móvil ---------- */
+$('menu-btn').addEventListener('click',e=>{const open=$('menu').classList.toggle('hidden')===false;e.currentTarget.setAttribute('aria-expanded',open)});
+$('menu').addEventListener('click',e=>{if(e.target.closest('a'))$('menu').classList.add('hidden')});
+
+/* ---------- <Hero> flujo interactivo ---------- */
+const FLOW=[
+  {n:'Pre-folio',x:560,y:262,lx:494,ly:236,t:'Antes de que llegue la jaula ya está registrado el origen, las cabezas, la modalidad (global o individual) y los documentos.',d:'Pre-folio de ejemplo: 60 cabezas · 248 kg promedio en origen'},
+  {n:'Báscula y merma',x:426,y:290,lx:340,ly:270,t:'El peso de llegada se compara contra el de origen y la merma de traslado queda calculada al momento.',d:'Llegada: 236 kg promedio · merma 4.8%'},
+  {n:'Planta y comederos',x:108,y:168,lx:44,ly:138,t:'La planta prepara los batches por fórmula y el corralero califica cada comedero en dos servicios al día, con o sin señal.',d:'Servicio 1: 8.6 t servidas · lectura de comedero 1 en escala 0 a 3'},
+  {n:'Conversión',x:300,y:368,lx:256,ly:410,t:'Con lo que se sirvió y lo que se pesó, el sistema calcula conversión y costo por kilo ganado por lote y por corral.',d:'Conversión 6.4 kg alimento por kg ganado · costo por kg ganado al día'}
+];
+let flowI=0,flowTimer;
+$('nodes').innerHTML=FLOW.map((f,i)=>{const w=f.n.length*8.2+22;return `<g class="node" data-i="${i}" tabindex="0" role="button" aria-label="${f.n}">
+  <circle class="ring" cx="${f.x}" cy="${f.y}" r="12" fill="none" stroke="#f2b36b" stroke-width="3" opacity=".0"/>
+  <circle cx="${f.x}" cy="${f.y}" r="8" fill="#38c47c" stroke="#06140c" stroke-width="3"/>
+  <rect x="${f.lx}" y="${f.ly-18}" width="${w}" height="26" rx="13" fill="#0c1410" opacity=".88"/>
+  <text x="${f.lx+11}" y="${f.ly}" fill="#edf1ea">${f.n}</text></g>`}).join('');
+$('flow-tabs').innerHTML=FLOW.map((f,i)=>`<button class="tab border-line text-[15px] text-center" role="tab" data-i="${i}" aria-selected="false">${f.n}</button>`).join('');
+const setFlow=i=>{flowI=i;const f=FLOW[i];
+  $('flow-title').textContent=f.n;$('flow-text').textContent=f.t;$('flow-data').textContent=f.d;
+  document.querySelectorAll('#nodes .node').forEach((g,j)=>g.classList.toggle('on',j===i));
+  document.querySelectorAll('#flow-tabs .tab').forEach((b,j)=>b.setAttribute('aria-selected',j===i));};
+const pickFlow=i=>{clearInterval(flowTimer);setFlow(i)};
+$('flow-tabs').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)pickFlow(+b.dataset.i)});
+$('nodes').addEventListener('click',e=>{const g=e.target.closest('.node');if(g)pickFlow(+g.dataset.i)});
+$('nodes').addEventListener('keydown',e=>{const g=e.target.closest('.node');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pickFlow(+g.dataset.i)}});
+setFlow(0);
+if(reduce){$('flowDot').remove()}else{flowTimer=setInterval(()=>setFlow((flowI+1)%FLOW.length),4200)}
+
+/* ---------- <Diferenciador> comparativa ---------- */
+const FRAG=['Báscula anota en libreta o ticket suelto','Oficina pasa los pesos a Excel días después','Planta lleva su propio control de batches','Lectura de comederos en papel o de memoria','Enfermería registra aparte o no registra','Nadie sabe el costo real por kilo hasta el cierre'];
+const INTEG=['Pre-folio registrado antes de que llegue la jaula','Báscula calcula merma y aplica parámetros del contrato','Planta descuenta insumos del inventario por batch','Comederos se leen en el corral, con o sin señal','Tratamientos y aretes SINIIGA quedan en el kardex del lote','Costo por kilo ganado y conversión al día, por corral'];
+$('frag').innerHTML=FRAG.map((t,i)=>`<li class="flex items-center gap-3 rounded-xl px-4 py-3" style="background:#221d17${i?';border-top:2px dashed #5a4632':''}"><span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:#8a6a48"></span><span>${t}</span></li>`).join('');
+$('integ').innerHTML=INTEG.map(t=>`<li class="flex items-center gap-3 rounded-xl px-4 py-3 bg-panel2"><span class="w-2.5 h-2.5 rounded-full bg-campo shrink-0"></span><span>${t}</span></li>`).join('');
+
+/* ---------- <Simulador> comida-peso (educativo) ---------- */
+const SIM=[
+  {id:'s-origen',l:'Peso en origen (lo que pagaste)',u:'kg/cabeza',min:150,max:400,step:1,v:250},
+  {id:'s-llegada',l:'Peso de llegada a tu báscula',u:'kg/cabeza',min:140,max:400,step:1,v:238},
+  {id:'s-costo',l:'Costo de la ración, tal como ofrecido',u:'MXN/kg',min:3,max:12,step:.1,v:6.2},
+  {id:'s-consumo',l:'Consumo diario por cabeza',u:'kg/día',min:5,max:16,step:.1,v:10},
+  {id:'s-gdp',l:'Ganancia diaria de peso',u:'kg/día',min:.6,max:2.2,step:.01,v:1.55},
+  {id:'s-dias',l:'Días en corral',u:'días',min:60,max:220,step:1,v:120},
+  {id:'s-cabezas',l:'Cabezas en el lote',u:'cabezas',min:10,max:1000,step:10,v:100}
+];
+$('sim-inputs').innerHTML=SIM.map(s=>`<div><div class="flex justify-between gap-3 text-[15px]"><label for="${s.id}">${s.l}</label><output id="${s.id}-o" class="font-semibold text-cobre2 whitespace-nowrap"></output></div>
+  <input id="${s.id}" type="range" min="${s.min}" max="${s.max}" step="${s.step}" value="${s.v}"></div>`).join('');
+const fmt=(s,v)=>(s.step<1?v.toLocaleString('es-MX',{minimumFractionDigits:s.step<.1?2:1}):v.toLocaleString('es-MX'))+' '+s.u;
+const calc=()=>{
+  const g=id=>+$(id).value;
+  if(g('s-llegada')>g('s-origen'))$('s-llegada').value=g('s-origen');
+  SIM.forEach(s=>$(s.id+'-o').textContent=fmt(s,g(s.id)));
+  const org=g('s-origen'),lle=g('s-llegada'),cost=g('s-costo'),cons=g('s-consumo'),gdp=g('s-gdp'),d=g('s-dias'),cab=g('s-cabezas');
+  const merma=org-lle,alim=cons*cost*d,kg=gdp*d,neto=kg-merma;
+  const ckg=alim/kg,real=neto>0?alim/neto:NaN;
+  $('o-real').textContent=isFinite(real)?money2(real):'n/d';
+  $('o-real2').textContent=isFinite(real)?money2(real):'n/d';
+  $('o-ckg').textContent=money2(ckg);
+  const top=Math.max(ckg,isFinite(real)?real:ckg);
+  $('b-sin').style.width=(ckg/top*100)+'%';$('b-con').style.width=(isFinite(real)?real/top*100:100)+'%';
+  $('o-merma').textContent=(merma/org*100).toLocaleString('es-MX',{maximumFractionDigits:1})+'% · '+merma+' kg';
+  $('o-conv').textContent=(cons/gdp).toLocaleString('es-MX',{maximumFractionDigits:2});
+  $('o-dias').textContent=(merma/gdp).toLocaleString('es-MX',{maximumFractionDigits:1});
+  $('o-lote').textContent=money(merma*ckg*cab);
+};
+$('sim-inputs').addEventListener('input',calc);calc();
+
+/* ---------- <Modulos> tabs + pantallas simuladas ----------
+   CAPTURA: para usar capturas reales, reemplaza el "mock" de cada
+   módulo por:  mock:`<img src="capturas/compras.png" alt="..." class="w-full">`
+   (sube las imágenes junto a este archivo, sin nombres ni folios reales)
+------------------------------------------------------------- */
+const MODS=[
+  {n:'Compras y recepción',s:'Pre-folios, ganado global o individual, documentación',
+   p:'Registra la compra antes de que llegue el ganado y recibe sin volver a capturar.',
+   f:['Pre-folios con origen, cabezas, peso y precio pactado','Recepción global por lote o individual por cabeza','Control de documentos: guías, facturas y certificados','Merma de traslado calculada contra el peso de origen'],
+   mock:`<div class="win"><div class="win-bar"><i></i><i></i><i></i><span class="ml-2">Pre-folios · semana actual</span></div><div class="scroll"><table class="stack"><thead><tr><th>Pre-folio</th><th>Origen</th><th>Cabezas</th><th>Modalidad</th><th>Documentos</th></tr></thead><tbody>
+   <tr><td>PF-0001</td><td>Proveedor A</td><td>60</td><td>Global</td><td class="ok">Completos</td></tr>
+   <tr><td>PF-0002</td><td>Proveedor B</td><td>42</td><td>Individual</td><td class="warn">Falta guía</td></tr>
+   <tr><td>PF-0003</td><td>Proveedor C</td><td>88</td><td>Global</td><td class="ok">Completos</td></tr>
+   <tr><td>PF-0004</td><td>Proveedor A</td><td>35</td><td>Individual</td><td class="warn">Falta factura</td></tr></tbody></table></div></div>`},
+  {n:'Báscula y calidad',s:'Ganado, insumos, parámetros por contrato, fórmulas',
+   p:'Cada pesada queda ligada a su contrato y el castigo por calidad se calcula solo.',
+   f:['Pesaje de ganado y de insumos en el mismo sistema','Parámetros de calidad por contrato (humedad, impurezas, daño)','Descuentos calculados con la fórmula pactada','Historial por proveedor para negociar con datos'],
+   mock:`<div class="win"><div class="win-bar"><i></i><i></i><i></i><span class="ml-2">Ticket de báscula · insumo</span></div><div class="p-5">
+   <p class="text-muted text-[14px]">Maíz rolado · contrato de ejemplo</p>
+   <div class="grid grid-cols-3 gap-3 mt-3 text-center"><div class="card p-3"><p class="text-[13px] text-muted">Bruto</p><p class="font-head text-2xl font-bold">34,520</p></div><div class="card p-3"><p class="text-[13px] text-muted">Tara</p><p class="font-head text-2xl font-bold">14,180</p></div><div class="card p-3"><p class="text-[13px] text-muted">Neto kg</p><p class="font-head text-2xl font-bold">20,340</p></div></div>
+   <div class="mt-5 grid gap-3 text-[14px]">
+   <div><div class="flex justify-between"><span>Humedad 14.8% · máx. 14.0%</span><b class="warn">Castigo 0.8%</b></div><div class="h-2 rounded bg-line mt-1"><div class="h-2 rounded bg-cobre" style="width:92%"></div></div></div>
+   <div><div class="flex justify-between"><span>Impurezas 1.2% · máx. 2.0%</span><b class="ok">Dentro</b></div><div class="h-2 rounded bg-line mt-1"><div class="h-2 rounded bg-campo" style="width:60%"></div></div></div>
+   <div><div class="flex justify-between"><span>Grano dañado 3.0% · máx. 5.0%</span><b class="ok">Dentro</b></div><div class="h-2 rounded bg-line mt-1"><div class="h-2 rounded bg-campo" style="width:60%"></div></div></div></div>
+   <p class="mt-5 flex justify-between border-t border-line pt-3"><span class="text-muted">Neto a pagar</span><b class="font-head text-2xl">20,177 kg</b></p></div></div>`},
+  {n:'Planta y comederos',s:'2 servicios al día, batches, lectura escritorio y off-line',
+   p:'Lo que se lee en el comedero se convierte en lo que se sirve en el siguiente servicio.',
+   f:['Lectura de comederos en dos servicios al día','Captura en el corral sin señal; se sincroniza al volver','Batches por fórmula con descuento de insumos','Vista de escritorio para nutriólogo y gerente'],
+   mock:`<div class="win"><div class="win-bar"><i></i><i></i><i></i><span class="ml-2">Lectura de comederos · servicio 1</span><span class="ml-auto rounded-full px-2 py-0.5 text-[12px]" style="background:#3a2a18;color:#f2b36b">Sin señal · 12 lecturas guardadas</span></div><div class="scroll"><table class="stack"><thead><tr><th>Corral</th><th>Lectura 0-3</th><th>Servicio 1 kg</th><th>Servicio 2 kg</th><th>Ajuste</th></tr></thead><tbody>
+   <tr><td>C-01</td><td>1</td><td>1,240</td><td>1,180</td><td class="ok">Igual</td></tr>
+   <tr><td>C-02</td><td>0</td><td>980</td><td>1,030</td><td class="ok">+5%</td></tr>
+   <tr><td>C-03</td><td>3</td><td>1,410</td><td>1,270</td><td class="warn">-10%</td></tr>
+   <tr><td>C-04</td><td>2</td><td>1,150</td><td>1,090</td><td class="warn">-5%</td></tr></tbody></table></div><p class="px-4 py-3 text-[13px] text-muted">Escala de lectura de ejemplo: 0 vacío, 3 sobrante alto.</p></div>`},
+  {n:'Salud animal e inventarios',s:'Reciba, enfermería, kardex, SINIIGA',
+   p:'Cada cabeza que entra, se enferma, se mueve o sale queda en el kardex del lote.',
+   f:['Reciba: aretes SINIIGA, vacunas, desparasitación y corral','Enfermería con tratamiento, dosis y días de retiro','Kardex por lote: entradas, bajas, traspasos y ventas','Inventario de medicamento e insumos ligado al consumo'],
+   mock:`<div class="win"><div class="win-bar"><i></i><i></i><i></i><span class="ml-2">Kardex · lote de ejemplo</span></div><div class="p-5">
+   <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+   <div class="card p-3"><p class="text-[13px] text-muted">Entradas</p><p class="font-head text-2xl font-bold">60</p></div>
+   <div class="card p-3"><p class="text-[13px] text-muted">Enfermería</p><p class="font-head text-2xl font-bold warn">3</p></div>
+   <div class="card p-3"><p class="text-[13px] text-muted">Bajas</p><p class="font-head text-2xl font-bold">1</p></div>
+   <div class="card p-3"><p class="text-[13px] text-muted">Existencia</p><p class="font-head text-2xl font-bold ok">59</p></div></div>
+   <div class="mt-5 text-[14px] grid gap-2">
+   <div class="flex justify-between border-b border-line pb-2"><span>Aretes SINIIGA registrados</span><b>59 de 59</b></div>
+   <div class="flex justify-between border-b border-line pb-2"><span>Tratamiento respiratorio · 3 cabezas</span><b class="warn">Retiro 21 días</b></div>
+   <div class="flex justify-between"><span>Traspaso a corral C-04</span><b>12 cabezas</b></div></div></div></div>`}
+];
+let modI=0;
+$('mod-tabs').innerHTML=MODS.map((m,i)=>`<button class="tab" role="tab" id="mt-${i}" data-i="${i}" aria-selected="false" aria-controls="mod-panel"><span class="block font-head text-xl font-bold">${m.n}</span><span class="block text-[14px] text-muted">${m.s}</span></button>`).join('');
+const setMod=i=>{modI=i;const m=MODS[i];
+  document.querySelectorAll('#mod-tabs .tab').forEach((b,j)=>b.setAttribute('aria-selected',j===i));
+  $('mod-panel').setAttribute('aria-labelledby','mt-'+i);
+  $('mod-panel').innerHTML=`<div><h3 class="text-3xl font-bold">${m.n}</h3><p class="text-[17px] mt-2">${m.p}</p>
+  <ul class="mt-5 grid gap-3">${m.f.map(x=>`<li class="flex gap-3"><span class="mt-2 w-2 h-2 rounded-full bg-campo shrink-0"></span><span class="text-muted">${x}</span></li>`).join('')}</ul>
+  <a class="btn btn-ghost mt-6" href="${waLink('Hola, quiero ver en una demo el módulo de '+m.n+' de AG-SIE.')}" target="_blank" rel="noopener">Ver este módulo en demo</a></div>
+  <div>${m.mock}<p class="text-[13px] text-muted mt-2">Pantalla simulada con datos de ejemplo.</p></div>`;};
+$('mod-tabs').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)setMod(+b.dataset.i)});
+$('mod-tabs').addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowRight'||e.key==='ArrowUp'||e.key==='ArrowLeft'){e.preventDefault();const n=(modI+(e.key==='ArrowDown'||e.key==='ArrowRight'?1:MODS.length-1))%MODS.length;setMod(n);$('mt-'+n).focus()}});
+setMod(0);
+
+/* ---------- <Proceso> un día en el corral ---------- */
+const DAY=[
+  {h:'5:30 am',n:'Lectura de comederos',w:'Corralero',c:'Recorre los corrales con el celular y califica cada comedero. Si no hay señal, las lecturas se guardan en el equipo.',v:'Sobrante por corral antes del primer servicio.'},
+  {h:'6:15 am',n:'Ajuste de ración',w:'Nutriólogo',c:'Revisa las lecturas desde la oficina y ajusta los kilos del servicio por corral.',v:'Pedido del servicio 1 enviado a la planta.'},
+  {h:'6:45 am',n:'Planta de alimentos',w:'Encargado de planta',c:'Prepara los batches según la fórmula de cada corral. Cada batch descuenta insumos.',v:'Toneladas servidas e inventario de insumos al momento.'},
+  {h:'9:00 am',n:'Llega una jaula',w:'Recepción',c:'El pre-folio ya tiene origen, cabezas y documentos. Solo se confirma lo que llegó.',v:'Faltantes de documentos antes de descargar.'},
+  {h:'9:20 am',n:'Báscula',w:'Basculista',c:'Pesa el ganado global o por cabeza. El sistema compara contra el peso de origen.',v:'Merma de traslado por embarque y por proveedor.'},
+  {h:'10:00 am',n:'Reciba y SINIIGA',w:'Médico o vaquero',c:'Aretes, vacunas, desparasitación y asignación de corral, todo al kardex del lote.',v:'Existencia del lote y aretes registrados.'},
+  {h:'1:30 pm',n:'Servicio 2 y enfermería',w:'Corralero y enfermería',c:'Segundo servicio ajustado con la lectura de la tarde. Los animales tratados quedan con su retiro.',v:'Tratamientos activos y días de retiro por cabeza.'},
+  {h:'6:00 pm',n:'Decisión',w:'Dueño o gerente',c:'Ve costo por kilo ganado, conversión y existencias por lote y corral, con el mismo dato que capturó el corral.',v:'Qué comprar, qué ajustar y qué lote está listo para venta.'}
+];
+let dayI=0;
+$('tl-list').innerHTML=DAY.map((d,i)=>`<li><button class="tl-btn w-full flex items-center gap-3 rounded-xl border border-line px-4 py-3 text-left hover:border-cobre" data-i="${i}" aria-current="false"><span class="dot w-3 h-3 rounded-full bg-line shrink-0"></span><span class="w-[72px] shrink-0 font-semibold text-cobre2">${d.h}</span><span>${d.n}</span></button></li>`).join('');
+const setDay=i=>{dayI=i;const d=DAY[i];
+  document.querySelectorAll('.tl-btn').forEach((b,j)=>b.setAttribute('aria-current',j===i));
+  $('tl-detail').innerHTML=`<p class="text-cobre2 font-semibold">${d.h} · ${d.w}</p><h3 class="text-4xl font-bold mt-2">${d.n}</h3><p class="text-[18px] mt-4">${d.c}</p>
+  <div class="mt-6 rounded-xl p-4 bg-panel2 border border-line"><p class="text-[14px] text-muted">Lo que ve el dueño</p><p class="font-semibold mt-1">${d.v}</p></div>
+  <div class="mt-6 h-2 rounded bg-line"><div class="h-2 rounded bg-cobre" style="width:${(i+1)/DAY.length*100}%"></div></div>
+  <div class="flex justify-between mt-4"><button class="btn border border-line" data-step="-1" ${i?'':'disabled'}>Anterior</button><button class="btn btn-ghost" data-step="1" ${i<DAY.length-1?'':'disabled'}>Siguiente hora</button></div>`;};
+$('tl-list').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)setDay(+b.dataset.i)});
+$('tl-detail').addEventListener('click',e=>{const b=e.target.closest('[data-step]');if(b)setDay(Math.min(DAY.length-1,Math.max(0,dayI+ +b.dataset.step)))});
+setDay(0);
+
+/* ---------- <Prueba> formulario -> mensaje de WhatsApp ---------- */
+const ESTADOS=['Aguascalientes','Baja California','Baja California Sur','Campeche','Chiapas','Chihuahua','Ciudad de México','Coahuila','Colima','Durango','Estado de México','Guanajuato','Guerrero','Hidalgo','Jalisco','Michoacán','Morelos','Nayarit','Nuevo León','Oaxaca','Puebla','Querétaro','Quintana Roo','San Luis Potosí','Sinaloa','Sonora','Tabasco','Tamaulipas','Tlaxcala','Veracruz','Yucatán','Zacatecas'];
+$('f-estado').innerHTML='<option value="">Selecciona</option>'+ESTADOS.map(s=>`<option>${s}</option>`).join('');
+const OPS=['Corral propio','Maquila','Asesoría','Otro'];
+$('f-ops').innerHTML=OPS.map((o,i)=>`<label class="chip relative"><input type="radio" name="op" id="op-${i}" value="${o}" ${i?'':'checked'}><span>${o}</span></label>`).join('');
+const INTS=MODS.map(m=>m.n).concat('Acceso de prueba');
+$('f-ints').innerHTML=INTS.map((o,i)=>`<label class="chip relative"><input type="checkbox" id="int-${i}" value="${o}"><span>${o}</span></label>`).join('');
+let msgEdited=false;
+const buildMsg=()=>{
+  const nom=$('f-nombre').value.trim(),ran=$('f-rancho').value.trim(),est=$('f-estado').value,cab=$('f-cabezas').value;
+  const op=document.querySelector('input[name=op]:checked')?.value;
+  const ints=[...document.querySelectorAll('#f-ints input:checked')].map(x=>x.value);
+  const trial=ints.includes('Acceso de prueba'),mods=ints.filter(x=>x!=='Acceso de prueba');
+  let m=`Hola, ${nom?'soy '+nom:'quiero información'}${ran?' de '+ran:''}${est?' ('+est+')':''}.`;
+  m+=`\nMe interesa ${trial?'una demo y acceso de prueba':'agendar una demo'} de AG-SIE.`;
+  if(op)m+=`\nTipo de operación: ${op}.`;
+  if(cab)m+=`\nCabezas en corral: ${cab}.`;
+  if(mods.length)m+=`\nMódulos de interés: ${mods.join(', ')}.`;
+  m+='\n¿Qué día podemos platicar?';return m;};
+const syncSend=()=>{$('f-send').href=waLink($('f-msg').value)};
+const refreshMsg=()=>{if(!msgEdited){$('f-msg').value=buildMsg()}syncSend()};
+$('lead').addEventListener('input',e=>{if(e.target.id==='f-msg'){msgEdited=true;syncSend()}else refreshMsg()});
+$('lead').addEventListener('change',e=>{if(e.target.id!=='f-msg')refreshMsg()});
+$('lead').addEventListener('submit',e=>e.preventDefault());
+$('f-regen').addEventListener('click',()=>{msgEdited=false;refreshMsg()});
+$('f-copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('f-msg').value);$('f-status').textContent='Mensaje copiado.'}catch{$('f-status').textContent='No se pudo copiar; selecciónalo y cópialo a mano.'}});
+refreshMsg();
+
+/* ---------- <FAQ> ---------- */
+const FAQ=[
+  ['¿Funciona si en el corral no hay señal?','Sí. La lectura de comederos se captura en el equipo sin internet y se sincroniza cuando vuelve la señal.'],
+  ['¿Sirve si hago maquila de ganado ajeno?','Sí. Cada lote lleva su dueño, su costo de alimento y su kardex, así puedes reportarle a cada cliente por separado.'],
+  ['¿Tengo que usar todos los módulos desde el inicio?','No. Puedes empezar por el que más te duele hoy, por ejemplo báscula o comederos, y sumar los demás después.'],
+  ['¿Funciona con la báscula que ya tengo?','Depende del equipo. Platícanos qué báscula usas y lo revisamos en la demo.'],
+  ['¿Qué incluye la asesoría?','Acompañamiento operativo para que la información del sistema se use en decisiones: ración, compras, merma y salud. En la demo te explicamos cómo se trabaja.'],
+  ['¿Cuánto cuesta?','Depende del tamaño de la operación y de los módulos. Te damos la cotización después de la demo, con tu caso.']
+];
+$('faq-list').innerHTML=FAQ.map(([q,a])=>`<details class="card px-5 py-2"><summary class="flex items-center justify-between gap-4 py-3 font-semibold text-[17px]">${q}<span class="plus text-2xl text-cobre2 leading-none" aria-hidden="true">+</span></summary><p class="text-muted pb-4">${a}</p></details>`).join('');
+
+/* ---------- <ModalProbar> ---------- */
+let lastFocus;
+const openModal=()=>{lastFocus=document.activeElement;$('modal').classList.remove('hidden');$('modal').classList.add('flex');$('tour-start').focus()};
+const closeModal=()=>{$('modal').classList.add('hidden');$('modal').classList.remove('flex');lastFocus?.focus?.()};
+document.querySelectorAll('[data-open-modal]').forEach(b=>b.addEventListener('click',()=>{$('menu').classList.add('hidden');openModal()}));
+$('modal').addEventListener('click',e=>{if(e.target.closest('[data-close]'))closeModal()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('modal').classList.contains('hidden'))closeModal()});
+$('trial-go').addEventListener('click',()=>{closeModal();const t=$('int-'+(INTS.length-1));if(!t.checked){t.checked=true;refreshMsg()}$('prueba').scrollIntoView();$('f-nombre').focus({preventScroll:true})});
+
+/* ---------- <TourBar> recorrido guiado ---------- */
+const TOUR=MODS.map((m,i)=>({go:()=>{setMod(i);$('modulos').scrollIntoView()},t:m.n+': '+m.p}))
+  .concat([{go:()=>{setDay(4);$('proceso').scrollIntoView()},t:'Así se vive en el corral: la báscula calcula la merma al momento.'},
+           {go:()=>{$('simulador').scrollIntoView()},t:'Mueve el simulador y ve cuánto pesa la merma en tu costo por kilo.'},
+           {go:()=>{$('prueba').scrollIntoView()},t:'Listo. Arma tu mensaje y agenda la demo por WhatsApp.'}]);
+let tourI=0;
+const tourShow=i=>{tourI=i;TOUR[i].go();$('tour-step').textContent=`Recorrido guiado · ${i+1} de ${TOUR.length}`;$('tour-text').textContent=TOUR[i].t;$('tour-next').textContent=i<TOUR.length-1?'Siguiente':'Terminar'};
+$('tour-start').addEventListener('click',()=>{closeModal();$('tour').classList.remove('hidden');tourShow(0);$('tour-next').focus({preventScroll:true})});
+$('tour-next').addEventListener('click',()=>{if(tourI<TOUR.length-1)tourShow(tourI+1);else $('tour').classList.add('hidden')});
+$('tour-exit').addEventListener('click',()=>$('tour').classList.add('hidden'));
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
