@@ -15,6 +15,19 @@ Son de pago y los planes cambian seguido, así que revisa el precio actual
 antes de suscribirte. Para 1.5 minutos de video suele bastar el plan más
 básico.
 
+## Con el plan gratis de HeyGen
+
+El plan Free da 3 videos al mes, de máximo 1 minuto, con marca de agua. Para
+que alcance, en vez de 7 videos se hacen **2**:
+
+- Video 1 con `audio/parte-1.mp3` (escenas 1 a 3, 43 s).
+- Video 2 con `audio/parte-2.mp3` (escenas 4 a 7, 48 s).
+
+Mismo avatar, fondo #0c1410, formato vertical. Exporta como `parte-1.mp4` y
+`parte-2.mp4` y mándamelos; yo los corto en las 7 escenas
+(`python preparar.py cortar`). La marca de agua de HeyGen se queda en el
+video: para quitarla hace falta un plan de pago.
+
 ## Paso 1 · Elegir el avatar
 
 Dos opciones:
