@@ -32,6 +32,8 @@ Abre http://localhost:3000.
 
 No pongas nombres reales de clientes, proveedores ni folios o placas en las capturas.
 
+Si cambias una imagen y en tu computadora se sigue viendo la anterior, borra la carpeta `.next/cache/images` y vuelve a correr el proyecto. En Vercel cada publicación empieza limpia.
+
 ## Marca
 
 - `public/brand/logo-ag-sie-claro.png`: logo en color claro para fondo oscuro (menú y pie de página).
@@ -39,7 +41,7 @@ No pongas nombres reales de clientes, proveedores ni folios o placas en las capt
 - `src/app/icon.png` y `src/app/apple-icon.png`: ícono de la pestaña y del celular.
 - `public/brand/icono-redondo.png`: versión redonda del ícono, para redes sociales.
 
-Colores de la página (solo 3): fondo `#0c1410`, texto `#edf1ea` y acento `#38c47c`, definidos en `src/app/globals.css`. La paleta por defecto de Tailwind está desactivada.
+Colores de la página (solo 3): fondo `#0c1410`, texto `#edf1ea` y acento `#e6ae48`, definidos en `src/app/globals.css`. La paleta por defecto de Tailwind está desactivada.
 
 ## Subirlo a internet (Vercel)
 

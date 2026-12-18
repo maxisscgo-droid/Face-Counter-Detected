@@ -8,7 +8,7 @@
   --color-current: currentColor;
   --color-bg: #0c1410;
   --color-ink: #edf1ea;
-  --color-ac: #38c47c;
+  --color-ac: #e6ae48;
   --font-head: var(--font-barlow-condensed), "Arial Narrow", sans-serif;
   --font-body: var(--font-barlow), system-ui, sans-serif;
 }
@@ -17,7 +17,7 @@
   color-scheme: dark;
   --bg: #0c1410;
   --ink: #edf1ea;
-  --ac: #38c47c;
+  --ac: #e6ae48;
   /* Transparencias de los mismos 3 colores */
   --mute: rgba(237, 241, 234, 0.68);
   --line: rgba(237, 241, 234, 0.13);
