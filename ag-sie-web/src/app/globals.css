@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+/* Paleta cerrada: solo 3 colores (fondo, texto, acento).
+   "--color-*: initial" quita la paleta por defecto de Tailwind. */
+@theme {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-bg: #0c1410;
+  --color-ink: #edf1ea;
+  --color-ac: #38c47c;
+  --font-head: var(--font-barlow-condensed), "Arial Narrow", sans-serif;
+  --font-body: var(--font-barlow), system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+  --bg: #0c1410;
+  --ink: #edf1ea;
+  --ac: #38c47c;
+  /* Transparencias de los mismos 3 colores */
+  --mute: rgba(237, 241, 234, 0.68);
+  --line: rgba(237, 241, 234, 0.13);
+  --soft: rgba(237, 241, 234, 0.04);
+}
+
+@layer base {
+  * { min-width: 0; }
+  html { scroll-padding-top: 80px; }
+  html.lenis, html.lenis body { height: auto; }
+  .lenis.lenis-smooth { scroll-behavior: auto !important; }
+  body { background: var(--bg); color: var(--ink); font: 17px/1.6 var(--font-body); overflow-x: clip; }
+  h1, h2, h3 { font-family: var(--font-head); line-height: 1.05; font-weight: 700; }
+  h2 { font-size: clamp(36px, 5vw, 56px); }
+  h3 { font-size: clamp(26px, 3vw, 34px); }
+  button { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--ac); outline-offset: 3px; border-radius: 8px; }
+}
+
+@layer components {
+  .band { padding-block: clamp(88px, 12vw, 160px); padding-inline: max(6vw, 16px); }
+  .wrap { max-width: 1160px; margin-inline: auto; }
+  .lede { font-size: clamp(18px, 1.7vw, 20px); color: var(--mute); max-width: 56ch; }
+  .mute { color: var(--mute); }
+  .rule { border-color: var(--line); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 48px; padding: 0 1.25rem; border-radius: 10px; font-weight: 600; text-decoration: none; white-space: nowrap; transition: background .2s, color .2s, border-color .2s; }
+  .btn-ac { background: var(--ac); color: var(--bg); }
+  .btn-ac:hover { background: var(--ink); }
+  .btn-ln { border: 1.5px solid var(--line); color: var(--ink); }
+  .btn-ln:hover { border-color: var(--ink); }
+  .ph { border: 1.5px dashed rgba(237, 241, 234, .3); background: var(--soft); border-radius: 14px; display: grid; place-content: center; text-align: center; color: var(--mute); }
+
+  /* Hero fijo */
+  .hero { height: 100vh; height: 100svh; position: relative; overflow: hidden; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; padding-top: 96px; }
+  .stages { position: relative; text-align: center; z-index: 1; padding-inline: 16px; }
+  .stage { position: absolute; inset: 0 16px auto; }
+  .stage:first-child { position: relative; inset: auto; }
+  .stage + .stage { opacity: 0; }
+  .word { font-family: var(--font-head); font-weight: 700; font-size: clamp(56px, 10.5vw, 160px); line-height: .95; }
+  .stage .sub { font-size: clamp(17px, 1.6vw, 20px); color: var(--mute); margin-top: .7rem; }
+  .stage em { font-style: normal; color: var(--ac); }
+  .stagewrap { perspective: 1400px; display: grid; place-items: center; z-index: 2; padding: 16px; min-height: 0; }
+  .device { position: relative; height: 100%; max-height: 440px; aspect-ratio: 4 / 3; max-width: 100%; border-radius: 26px; padding: 12px; background: var(--bg); border: 2px solid rgba(237, 241, 234, .28); box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .9), inset 0 0 0 6px rgba(237, 241, 234, .05); will-change: transform; }
+  .device-screen { position: absolute; inset: 12px; border-radius: 16px; overflow: hidden; }
+  .herofoot { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 32px; padding: 0 max(6vw, 16px) 28px; z-index: 3; }
+  .dots { display: flex; gap: 8px; }
+  .dots i { width: 28px; height: 4px; border-radius: 4px; background: var(--line); transition: background .3s; }
+  .dots i.on { background: var(--ac); }
+  /* Sin animación (prefers-reduced-motion): etapas apiladas */
+  .hero.static { height: auto; grid-template-rows: auto auto auto; padding-bottom: 16px; }
+  .hero.static .stage { position: relative; inset: auto; opacity: 1; margin-bottom: 28px; }
+  .hero.static .device { height: auto; width: min(560px, 100%); }
+  .hero.static .dots { display: none; }
+
+  /* Formularios */
+  .field { width: 100%; font-size: 16px; background: var(--soft); border: 1px solid var(--line); border-radius: 10px; color: var(--ink); padding: .75rem .85rem; min-height: 48px; }
+  .field option { background: var(--bg); }
+  .range { width: 100%; accent-color: var(--ac); height: 44px; }
+  .chip input { position: absolute; opacity: 0; pointer-events: none; }
+  .chip span { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1rem; border: 1.5px solid var(--line); border-radius: 999px; cursor: pointer; }
+  .chip input:checked + span { background: var(--ac); color: var(--bg); border-color: var(--ac); font-weight: 600; }
+  .chip input:focus-visible + span { outline: 3px solid var(--ac); outline-offset: 2px; }
+
+  .tab { width: 100%; min-height: 56px; padding: .9rem 0; text-align: left; border-bottom: 1px solid var(--line); color: var(--mute); font-family: var(--font-head); font-size: clamp(22px, 2.4vw, 28px); font-weight: 700; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+  .tab[aria-selected="true"] { color: var(--ink); }
+  .tab[aria-selected="true"]::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--ac); flex: none; }
+  .tl-btn { width: 100%; display: flex; gap: 1.25rem; align-items: baseline; padding: 1rem 0; border-bottom: 1px solid var(--line); text-align: left; color: var(--mute); min-height: 56px; }
+  .tl-btn b { width: 5.2rem; flex: none; font-weight: 600; }
+  .tl-btn[aria-current="true"] { color: var(--ink); }
+  .tl-btn[aria-current="true"] b { color: var(--ac); }
+  details summary { cursor: pointer; list-style: none; min-height: 56px; }
+  details summary::-webkit-details-marker { display: none; }
+  details[open] .plus { transform: rotate(45deg); }
+  .plus { transition: transform .2s; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
