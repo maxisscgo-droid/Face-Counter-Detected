@@ -25,7 +25,7 @@
     fondo #0c1410 · texto #edf1ea · acento #38c47c
   TIPOGRAFÍAS
     títulos Barlow Condensed · cuerpo Barlow
-  IMÁGENES: exactamente 6 placeholders, busca "IMAGEN" en el código.
+  IMÁGENES: 6, en ag-sie/img (1 a 5 son pantallas ilustrativas; busca "IMAGEN").
   WHATSAPP: busca "CONFIG" en el último <script>.
   ============================================================
 -->
@@ -230,13 +230,16 @@ details[open] .plus{transform:rotate(45deg)}
 <!-- ======================= Un día en el corral ======================= -->
 <section id="proceso" class="band border-t rule">
   <div class="wrap">
-    <h2 class="fx max-w-[18ch]">Un día en el corral, sin perder el hilo.</h2>
-    <p class="lede fx mt-5">Del primer recorrido de comederos a la decisión de la tarde. Toca cada hora para ver quién captura y qué ve el dueño.</p>
-    <!-- IMAGEN 6 de 6: foto real del corral (de preferencia al amanecer, sin
-         personas identificables ni nombres del rancho). Formato 16:9, 2400×1350 px.
-         Reemplaza el div .ph por <img src="img/corral.jpg" alt="Corral de engorda" class="w-full rounded-[14px]"> -->
-    <div class="ph fx mt-14" style="aspect-ratio:16/7"><b>Imagen 6</b><span>Foto real del corral de engorda, horizontal 16:9</span></div>
-    <div class="grid md:grid-cols-[minmax(0,.9fr)_minmax(0,1.1fr)] gap-12 mt-14 fx">
+    <div class="grid md:grid-cols-[minmax(0,1fr)_minmax(0,380px)] gap-10 md:gap-16 items-end">
+      <div>
+        <h2 class="fx max-w-[18ch]">Un día en el corral, sin perder el hilo.</h2>
+        <p class="lede fx mt-5">Del primer recorrido de comederos a la decisión de la tarde. Toca cada hora para ver quién captura y qué ve el dueño.</p>
+      </div>
+      <!-- IMAGEN 6 de 6: foto del corral, vertical 4:5 (img/corral.jpg, ya recortada
+           y ajustada de color). Para cambiarla, reemplaza ese archivo con el mismo nombre. -->
+      <img src="img/corral.jpg" alt="Ganado comiendo en el comedero de un corral" class="fx w-full rounded-[14px] block" style="aspect-ratio:4/5;object-fit:cover">
+    </div>
+    <div class="grid md:grid-cols-[minmax(0,.9fr)_minmax(0,1.1fr)] gap-12 mt-16 fx">
       <ol id="tl-list" class="border-t rule"></ol>
       <div id="tl-detail" aria-live="polite" class="self-start md:sticky md:top-28"></div>
     </div>
