@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AG-SIE explicado en 2 minutos</title>
+<meta name="claude:search" content="Recorrido narrado de AG-SIE, un sistema de engorda para ganaderos en México: siete escenas animadas con voz en español y subtítulos explican de forma sencilla cómo ayuda en la llegada del ganado, los comederos, la planta, la salud y el costo por kilo ganado. El visitante pulsa reproducir, avanza por capítulos y termina con un botón de WhatsApp. Fondo verde noche con acentos dorados, como un video explicativo.">
+<!--
+  AG-SIE · Recorrido narrado (prototipo de un solo archivo)
+  - La voz la pone el navegador (speechSynthesis), en español de México si el
+    equipo lo tiene. Los subtítulos siempre se ven, con o sin sonido.
+  - Para usar una voz grabada (por ejemplo, la del dueño), graben un audio por
+    escena y pónganlo en ESCENAS[n].audio; ver "AUDIO GRABADO" abajo.
+  - Colores: fondo #0c1410, texto #edf1ea, acento #e6ae48 y sus transparencias.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0c1410;--ink:#edf1ea;--ac:#e6ae48;--mute:rgba(237,241,234,.68);--line:rgba(237,241,234,.13);--soft:rgba(237,241,234,.05);--acs:rgba(230,174,72,.16)}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.hd{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.05}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--ac);outline-offset:3px;border-radius:8px}
+.top{display:flex;align-items:center;gap:12px;padding:14px max(5vw,16px);border-bottom:1px solid var(--line)}
+.top img{height:38px;width:auto;display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:48px;padding:0 1.2rem;border-radius:10px;font-weight:600;text-decoration:none;white-space:nowrap}
+.btn-ac{background:var(--ac);color:var(--bg)}
+.btn-ac:hover{background:var(--ink)}
+.btn-ln{border:1.5px solid var(--line)}
+.btn-ln:hover{border-color:var(--ink)}
+.wrap{max-width:1080px;margin:0 auto;padding:clamp(28px,5vw,56px) max(5vw,16px) 64px}
+h1{font-size:clamp(34px,5vw,52px);max-width:20ch}
+.lede{color:var(--mute);font-size:clamp(17px,1.6vw,19px);margin-top:12px;max-width:58ch}
+
+/* Reproductor */
+.player{margin-top:28px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#0f1a14}
+.screen{position:relative;aspect-ratio:16/9;overflow:hidden;background:radial-gradient(90% 90% at 50% 40%,rgba(237,241,234,.05),transparent 70%)}
+@media(max-width:640px){
+  .screen{aspect-ratio:auto;height:min(600px,150vw)}
+  .scene{padding:52px 14px 128px}
+  .cap{min-height:120px}
+  .phone{width:200px;padding:10px}
+  .pr{padding:5px 2px;font-size:13px}
+  .meter .hd{font-size:24px!important}
+  .tag{width:96px;height:110px}
+  .card{padding:9px 12px;font-size:14px}
+  .card.a4{display:none}
+  .chip{padding:10px 12px}
+  .bars div{grid-template-columns:2.6rem 1fr 3.4rem;gap:8px}
+}
+.scene{position:absolute;inset:0;display:grid;place-items:center;padding:56px 20px 92px;opacity:0;visibility:hidden;transition:opacity .5s}
+.scene.on{opacity:1;visibility:visible}
+.chap{position:absolute;top:16px;left:18px;font-size:14px;color:var(--ac);font-weight:600;z-index:3}
+.narr{position:absolute;top:12px;right:14px;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute);z-index:3}
+.narr img{width:34px;height:34px;border-radius:50%;display:block;background:var(--ink);padding:2px}
+.eq{display:flex;gap:2px;align-items:flex-end;height:14px}
+.eq i{width:3px;height:4px;background:var(--ac);border-radius:2px}
+.talking .eq i{animation:eq .9s ease-in-out infinite}
+.talking .eq i:nth-child(2){animation-delay:.15s}.talking .eq i:nth-child(3){animation-delay:.3s}.talking .eq i:nth-child(4){animation-delay:.45s}
+@keyframes eq{0%,100%{height:4px}50%{height:14px}}
+.cap{position:absolute;left:0;right:0;bottom:0;padding:14px 18px 16px;background:linear-gradient(transparent,rgba(12,20,16,.92) 35%);z-index:3;min-height:84px;display:flex;align-items:flex-end;justify-content:center}
+.cap p{max-width:62ch;text-align:center;font-size:clamp(16px,1.7vw,20px);font-weight:500;line-height:1.4}
+.start{position:absolute;inset:0;z-index:5;display:grid;place-content:center;justify-items:center;gap:14px;background:rgba(12,20,16,.72);text-align:center;padding:20px}
+.start[hidden]{display:none}
+.bigplay{width:96px;height:96px;border-radius:50%;background:var(--ac);color:var(--bg);display:grid;place-items:center;box-shadow:0 20px 50px -15px rgba(230,174,72,.6)}
+.bigplay:hover{background:var(--ink)}
+.start b{font-family:"Barlow Condensed",sans-serif;font-size:clamp(24px,3vw,32px)}
+.start span{color:var(--mute);font-size:15px}
+.ctrl{display:flex;align-items:center;gap:6px;padding:10px 12px;border-top:1px solid var(--line);flex-wrap:wrap}
+.ib{width:48px;height:48px;border-radius:10px;display:grid;place-items:center}
+.ib:hover{background:var(--soft)}
+.segs{flex:1 1 260px;display:flex;gap:4px;align-items:center;min-width:200px}
+.seg{flex:1;height:44px;display:flex;align-items:center}
+.seg i{display:block;width:100%;height:5px;border-radius:5px;background:var(--line);overflow:hidden}
+.seg i b{display:block;height:100%;width:0;background:var(--ac);transition:width .4s}
+.vstat{font-size:13px;color:var(--mute);padding:0 6px 10px 12px}
+
+/* Capítulos */
+.chaps{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0 24px;margin-top:28px;border-top:1px solid var(--line)}
+.chaps button{text-align:left;padding:14px 0;border-bottom:1px solid var(--line);color:var(--mute);min-height:52px;display:flex;gap:10px;align-items:baseline}
+.chaps button span{color:var(--ac);font-weight:600;font-size:14px;width:2.6rem;flex:none}
+.chaps button[aria-current=true]{color:var(--ink)}
+.end{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:40px;padding-top:28px;border-top:1px solid var(--line)}
+.end p{font-size:clamp(20px,2.2vw,26px);font-family:"Barlow Condensed",sans-serif;font-weight:700;max-width:30ch}
+.note{font-size:13px;color:var(--mute);margin-top:18px}
+
+/* Escenas: piezas comunes */
+.vis{width:min(760px,100%);display:grid;justify-items:center;gap:18px}
+.row{display:flex;align-items:center;justify-content:center;gap:clamp(8px,2vw,20px);flex-wrap:wrap}
+.chip{border:1.5px solid var(--line);border-radius:14px;padding:14px 18px;text-align:center;background:var(--soft)}
+.chip .hd{font-size:clamp(24px,3.4vw,40px)}
+.chip small{display:block;color:var(--mute);font-size:14px}
+.chip.ac{border-color:var(--ac);background:var(--acs)}
+.arrow{width:clamp(22px,4vw,44px);height:3px;background:var(--ac);position:relative;border-radius:2px}
+.arrow::after{content:"";position:absolute;right:-2px;top:-5px;border:6.5px solid transparent;border-left:9px solid var(--ac);border-right:0}
+.big{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:clamp(48px,8vw,96px);line-height:1;color:var(--ac)}
+.lbl{color:var(--mute);font-size:15px;text-align:center}
+.svgw{width:min(640px,100%);height:auto;display:block}
+.phone{width:min(230px,60vw);border:2px solid rgba(237,241,234,.3);border-radius:26px;padding:12px;background:var(--bg)}
+.phone .badge{font-size:12px;background:var(--acs);color:var(--ac);border-radius:999px;padding:3px 10px;display:inline-block;margin-bottom:8px;font-weight:600}
+.pr{display:flex;justify-content:space-between;align-items:center;padding:7px 2px;border-bottom:1px solid var(--line);font-size:14px}
+.dots{display:flex;gap:4px}
+.dots u{width:16px;height:16px;border-radius:4px;border:1px solid var(--line);text-decoration:none}
+.dots u.f{background:var(--ac);border-color:var(--ac)}
+.meter{width:min(240px,70vw)}
+.meter .bar{height:12px;border-radius:6px;background:var(--line);overflow:hidden;margin-top:6px}
+.meter .bar b{display:block;height:100%;background:var(--ac);width:100%}
+.silos{display:flex;gap:clamp(14px,4vw,36px);align-items:flex-end}
+.silo{display:grid;justify-items:center;gap:8px}
+.silo .tank{width:clamp(54px,9vw,84px);height:clamp(120px,20vw,180px);border:2px solid rgba(237,241,234,.35);border-radius:30px 30px 8px 8px;position:relative;overflow:hidden;background:var(--soft)}
+.silo .tank b{position:absolute;left:0;right:0;bottom:0;background:var(--ac);opacity:.85}
+.silo span{font-size:14px;color:var(--mute)}
+.tag{width:150px;height:170px;position:relative}
+.cards{display:grid;gap:10px;width:min(300px,80vw)}
+.card{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--soft);font-size:15px}
+.card b{display:block;color:var(--ac);font-size:13px;font-weight:600}
+.bars{display:grid;gap:8px;width:min(420px,100%)}
+.bars div{display:grid;grid-template-columns:3.2rem 1fr 3.6rem;gap:10px;align-items:center;font-size:14px}
+.bars i{height:10px;border-radius:5px;background:var(--line);overflow:hidden;display:block}
+.bars i b{display:block;height:100%;background:var(--ac);border-radius:5px}
+.bars span:last-child{color:var(--mute);text-align:right}
+
+/* Animaciones de entrada (solo en la escena activa) */
+.scene.on .a1{animation:up .7s .1s both}
+.scene.on .a2{animation:up .7s .6s both}
+.scene.on .a3{animation:up .7s 1.1s both}
+.scene.on .a4{animation:up .7s 1.6s both}
+@keyframes up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.scene.on .truck{animation:drive 2.2s cubic-bezier(.2,.7,.2,1) both}
+@keyframes drive{from{transform:translateX(420px)}to{transform:none}}
+.scene.on .fill1{animation:f1 2s 1.2s both}.scene.on .fill2{animation:f2 2s 1.4s both}.scene.on .fill3{animation:f3 2s 1.6s both}
+@keyframes f1{from{height:88%}to{height:62%}}@keyframes f2{from{height:80%}to{height:55%}}@keyframes f3{from{height:70%}to{height:41%}}
+.scene.on .adj{animation:adj 1.6s 2.4s both}
+@keyframes adj{from{width:100%}to{width:90%}}
+.scene.on .grow b{animation:grow 1.2s both}
+@keyframes grow{from{width:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <img src="img/logo.png" alt="AG-SIE Productividad PYMP">
+  <a class="btn btn-ac" style="margin-left:auto" data-wa href="#" target="_blank" rel="noopener">WhatsApp</a>
+</header>
+
+<main class="wrap">
+  <h1>Así te ayuda AG-SIE, explicado en 2 minutos.</h1>
+  <p class="lede">Dale play y escucha cómo el sistema acompaña a tu engorda, desde que llega el ganado hasta que sabes cuánto te costó cada kilo.</p>
+
+  <div class="player">
+    <div class="screen" id="screen">
+      <p class="chap" id="chap"></p>
+      <div class="narr" id="narr"><img src="img/icono.png" alt=""><span>Asesor AG-SIE</span><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+
+      <!-- 1 · Inicio -->
+      <section class="scene" aria-label="Inicio">
+        <div class="vis">
+          <div class="row">
+            <div class="chip a1"><span class="hd">Alimento</span><small>lo que comen</small></div>
+            <span class="arrow a2"></span>
+            <div class="chip a2"><span class="hd">Kilos</span><small>lo que ganan</small></div>
+            <span class="arrow a3"></span>
+            <div class="chip ac a3"><span class="hd">Costo</span><small>lo que te cuesta cada kilo</small></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2 · Llega el ganado -->
+      <section class="scene" aria-label="Llega el ganado">
+        <div class="vis">
+          <svg class="svgw" viewBox="0 0 640 230" role="img" aria-label="Jaula ganadera sobre la báscula">
+            <rect x="40" y="186" width="560" height="10" rx="3" fill="rgba(237,241,234,.35)"/>
+            <rect x="60" y="196" width="520" height="6" fill="rgba(237,241,234,.12)"/>
+            <g class="truck">
+              <rect x="150" y="80" width="300" height="96" rx="6" fill="rgba(237,241,234,.16)" stroke="rgba(237,241,234,.45)" stroke-width="2"/>
+              <path d="M178 92v72M206 92v72M234 92v72M262 92v72M290 92v72M318 92v72M346 92v72M374 92v72M402 92v72M430 92v72" stroke="rgba(237,241,234,.35)" stroke-width="5"/>
+              <path d="M450 112h56l30 30v34h-86z" fill="rgba(237,241,234,.28)" stroke="rgba(237,241,234,.5)" stroke-width="2"/>
+              <path d="M462 122h40l20 20h-60z" fill="rgba(230,174,72,.55)"/>
+              <circle cx="200" cy="180" r="15" fill="#0c1410" stroke="rgba(237,241,234,.6)" stroke-width="4"/>
+              <circle cx="400" cy="180" r="15" fill="#0c1410" stroke="rgba(237,241,234,.6)" stroke-width="4"/>
+              <circle cx="505" cy="180" r="15" fill="#0c1410" stroke="rgba(237,241,234,.6)" stroke-width="4"/>
+            </g>
+            <rect x="40" y="20" width="110" height="52" rx="10" fill="#0c1410" stroke="#e6ae48" stroke-width="2"/>
+            <text x="95" y="54" text-anchor="middle" fill="#e6ae48" font-family="Barlow Condensed, sans-serif" font-weight="700" font-size="26">BÁSCULA</text>
+          </svg>
+          <div class="row">
+            <div class="chip a3"><span class="hd">250 kg</span><small>peso en origen</small></div>
+            <div class="chip a3"><span class="hd">238 kg</span><small>peso al llegar</small></div>
+            <div class="chip ac a4"><span class="hd">4.8 %</span><small>se perdió en el camino</small></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3 · La comida -->
+      <section class="scene" aria-label="La comida">
+        <div class="vis">
+          <div class="row" style="gap:clamp(16px,5vw,48px)">
+            <div class="phone a1">
+              <span class="badge">Sin señal · se guarda</span>
+              <div class="pr"><span>Corral 1</span><span class="dots"><u></u><u class="f"></u><u></u><u></u></span></div>
+              <div class="pr"><span>Corral 2</span><span class="dots"><u class="f"></u><u></u><u></u><u></u></span></div>
+              <div class="pr"><span>Corral 3</span><span class="dots"><u></u><u></u><u></u><u class="f"></u></span></div>
+              <div class="pr" style="border:0"><span>Corral 4</span><span class="dots"><u></u><u></u><u class="f"></u><u></u></span></div>
+            </div>
+            <div class="meter a2">
+              <p class="lbl" style="text-align:left">Ración del corral 3</p>
+              <div class="bar"><b class="adj"></b></div>
+              <p class="hd a3" style="font-size:30px;margin-top:10px">Sobró comida: <span style="color:var(--ac)">se baja 10 %</span></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4 · La planta -->
+      <section class="scene" aria-label="La planta">
+        <div class="vis">
+          <div class="silos a1">
+            <div class="silo"><div class="tank"><b class="fill1" style="height:62%"></b></div><span>Maíz</span></div>
+            <div class="silo"><div class="tank"><b class="fill2" style="height:55%"></b></div><span>Rastrojo</span></div>
+            <div class="silo"><div class="tank"><b class="fill3" style="height:41%"></b></div><span>Soya</span></div>
+          </div>
+          <p class="lbl a3">Cada batch descuenta lo que usó del almacén</p>
+        </div>
+      </section>
+
+      <!-- 5 · La salud -->
+      <section class="scene" aria-label="La salud">
+        <div class="vis">
+          <div class="row" style="gap:clamp(16px,5vw,48px)">
+            <svg class="tag a1" viewBox="0 0 150 170" role="img" aria-label="Arete de identificación">
+              <path d="M75 8c18 0 28 10 28 24v12h22c10 0 17 7 17 17v86c0 9-7 15-15 15H23c-8 0-15-6-15-15V61c0-10 7-17 17-17h22V32C47 18 57 8 75 8z" fill="#e6ae48"/>
+              <circle cx="75" cy="30" r="9" fill="#0c1410"/>
+              <text x="75" y="102" text-anchor="middle" fill="#0c1410" font-family="Barlow Condensed, sans-serif" font-weight="700" font-size="24">SINIIGA</text>
+              <text x="75" y="132" text-anchor="middle" fill="#0c1410" font-family="Barlow, sans-serif" font-weight="600" font-size="18">MX ••••••</text>
+            </svg>
+            <div class="cards">
+              <div class="card a2"><b>Enfermería</b>Tratamiento respiratorio · 3 cabezas</div>
+              <div class="card a3"><b>Retiro</b>No sale a venta en 21 días</div>
+              <div class="card a4"><b>Inventario del lote</b>59 cabezas, todas con arete</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6 · El resultado -->
+      <section class="scene" aria-label="El resultado">
+        <div class="vis">
+          <p class="lbl a1">Costo de alimento por kilo ganado</p>
+          <p class="big a1"><span id="num">$42.76</span></p>
+          <div class="bars a2">
+            <div><span>C-01</span><i class="grow"><b style="width:72%"></b></i><span>$41.10</span></div>
+            <div><span>C-02</span><i class="grow"><b style="width:78%"></b></i><span>$43.90</span></div>
+            <div><span>C-03</span><i class="grow"><b style="width:86%"></b></i><span>$47.20</span></div>
+            <div><span>C-04</span><i class="grow"><b style="width:70%"></b></i><span>$40.30</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7 · Cierre -->
+      <section class="scene" aria-label="Cierre">
+        <div class="vis">
+          <img class="a1" src="img/logo.png" alt="AG-SIE" style="width:min(340px,70vw);height:auto">
+          <p class="hd a2" style="font-size:clamp(26px,3.4vw,38px);text-align:center;max-width:22ch">Un sistema y un asesor que te acompaña.</p>
+          <a class="btn btn-ac a3" data-wa href="#" target="_blank" rel="noopener">Platícanos de tu engorda por WhatsApp</a>
+        </div>
+      </section>
+
+      <div class="cap"><p id="cap"></p></div>
+
+      <div class="start" id="start">
+        <button class="bigplay" id="bigplay" aria-label="Escuchar la explicación">
+          <svg width="38" height="38" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>
+        </button>
+        <b>Escuchar la explicación</b>
+        <span>2 minutos · con voz y subtítulos</span>
+      </div>
+    </div>
+
+    <div class="ctrl">
+      <button class="ib" id="prev" aria-label="Escena anterior"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9.5 12z" fill="currentColor"/></svg></button>
+      <button class="ib" id="play" aria-label="Reproducir"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path id="playicon" d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></button>
+      <button class="ib" id="next" aria-label="Escena siguiente"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5v14l10.5-7z" fill="currentColor"/></svg></button>
+      <div class="segs" id="segs"></div>
+      <button class="ib" id="voice" aria-pressed="true" aria-label="Voz activada"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path id="wave" d="M16 8.5a4.5 4.5 0 0 1 0 7M18.5 6a8 8 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    </div>
+    <p class="vstat" id="vstat"></p>
+  </div>
+
+  <nav class="chaps" id="chaps" aria-label="Capítulos"></nav>
+
+  <div class="end">
+    <p>¿Quieres verlo con los números de tu corral?</p>
+    <a class="btn btn-ac" data-wa href="#" target="_blank" rel="noopener">Agendar demo por WhatsApp</a>
+  </div>
+  <p class="note">Las cifras de las escenas son de ejemplo. La voz la genera tu navegador y puede sonar distinta en cada equipo.</p>
+</main>
+
+<script>
+{
+/* CONFIG · WhatsApp de AG-SIE */
+const WA='526671260799';
+const MSG='Hola, vi la explicación de AG-SIE y me interesa una demo para mi engorda.';
+document.querySelectorAll('[data-wa]').forEach(a=>a.href=`https://wa.me/${WA}?text=${encodeURIComponent(MSG)}`);
+
+/* GUION · una frase por subtítulo. Lenguaje sencillo, enfocado en el beneficio.
+   AUDIO GRABADO: para usar una voz real, agreguen audio:'audio/escena1.mp3' a
+   cada escena; si existe, se reproduce en lugar de la voz del navegador. */
+const ESCENAS=[
+  {c:'Inicio',s:['En una engorda, la ganancia depende de algo muy sencillo.','Que cada kilo de alimento se convierta en carne, al menor costo posible.','AG-SIE te ayuda a ver eso todos los días, sin perder el hilo.']},
+  {c:'Llega el ganado',s:['Cuando llega la jaula, el sistema ya sabe qué viene.','La báscula pesa el ganado y te dice al momento cuánto se perdió en el camino.','Así sabes qué proveedor y qué flete te convienen.']},
+  {c:'La comida',s:['En la mañana, el corralero revisa los comederos con el celular, aunque no haya señal.','Si sobró comida, se baja la ración. Si faltó, se sube.','Ni de más, que se tira, ni de menos, que no engorda.']},
+  {c:'La planta',s:['La planta prepara el alimento con la fórmula de cada corral.','Y lo que se usa se descuenta solo del almacén.','Sabes cuánto maíz te queda, sin ir a contar.']},
+  {c:'La salud',s:['Si un animal se enferma, queda anotado con su tratamiento y sus días de retiro.','Cada arete SINIIGA queda en el inventario del lote.','Así nada sale a venta antes de tiempo, y siempre sabes cuántas cabezas tienes.']},
+  {c:'El resultado',s:['Todo eso se junta en un número que importa: cuánto te cuesta cada kilo que gana tu ganado.','Por corral y por lote.','Con eso decides qué comprar, qué ajustar y cuándo vender.']},
+  {c:'Cierre',s:['Y no estás solo: te acompañamos con asesoría para que esos números se vuelvan decisiones.','¿Quieres verlo con tu operación? Escríbenos por WhatsApp.']}
+];
+
+const $=id=>document.getElementById(id);
+const scenes=[...document.querySelectorAll('.scene')];
+const synth=window.speechSynthesis||null;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let i=0,k=0,playing=false,voiceOn=true,voice=null,run=0,timer=0,audio=null;
+
+/* Voz: español de México si existe; si no, otro español */
+const pickVoice=()=>{
+  if(!synth)return;
+  const vs=synth.getVoices().filter(v=>/^es/i.test(v.lang));
+  const rank=v=>(/es[-_]MX/i.test(v.lang)?0:/es[-_](US|419)/i.test(v.lang)?1:2)*10+(/google|natural|neural|online|paulina|sabina|dalia|jorge/i.test(v.name)?0:5);
+  voice=vs.sort((a,b)=>rank(a)-rank(b))[0]||null;
+  $('vstat').textContent=voice?`Voz: ${voice.name}`:'Tu navegador no tiene voz en español; sigue los subtítulos.';
+};
+if(synth){pickVoice();synth.addEventListener?.('voiceschanged',pickVoice)}else $('vstat').textContent='Tu navegador no puede leer en voz alta; sigue los subtítulos.';
+
+/* Interfaz */
+$('segs').innerHTML=ESCENAS.map((e,n)=>`<button class="seg" data-n="${n}" aria-label="Ir a ${e.c}"><i><b></b></i></button>`).join('');
+$('chaps').innerHTML=ESCENAS.map((e,n)=>`<button data-n="${n}" aria-current="false"><span>${n+1} de ${ESCENAS.length}</span>${e.c}</button>`).join('');
+const segs=[...document.querySelectorAll('.seg b')],chaps=[...document.querySelectorAll('#chaps button')];
+
+const paint=()=>{
+  scenes.forEach((s,n)=>s.classList.toggle('on',n===i));
+  $('chap').textContent=ESCENAS[i].c;
+  $('cap').textContent=ESCENAS[i].s[k];
+  segs.forEach((b,n)=>b.style.width=n<i?'100%':n>i?'0%':((k+(playing?1:0))/ESCENAS[i].s.length*100)+'%');
+  chaps.forEach((b,n)=>b.setAttribute('aria-current',n===i));
+  $('playicon').setAttribute('d',playing?'M7 5h4v14H7zM13 5h4v14h-4z':'M8 5.5v13l10.5-6.5z');
+  $('play').setAttribute('aria-label',playing?'Pausar':'Reproducir');
+  $('narr').classList.toggle('talking',playing&&voiceOn);
+};
+
+/* Número que sube en la escena del resultado */
+const countUp=()=>{
+  const el=$('num'),to=42.76;
+  if(reduce){el.textContent='$42.76';return}
+  const t0=performance.now();
+  const step=t=>{const p=Math.min(1,(t-t0)/1400);el.textContent='$'+(to*(1-(1-p)**3)).toFixed(2);if(p<1&&i===5)requestAnimationFrame(step)};
+  requestAnimationFrame(step);
+};
+
+const stopAll=()=>{run++;clearTimeout(timer);if(synth)synth.cancel();if(audio){audio.pause();audio=null}};
+
+const advance=tok=>{
+  if(tok!==run||!playing)return;
+  k++;
+  if(k<ESCENAS[i].s.length){paint();say();return}
+  if(i<ESCENAS.length-1){timer=setTimeout(()=>{if(tok===run&&playing)go(i+1)},700)}
+  else{playing=false;k=ESCENAS[i].s.length-1;paint()}
+};
+
+const say=()=>{
+  const tok=++run,text=ESCENAS[i].s[k],e=ESCENAS[i];
+  paint();
+  if(voiceOn&&e.audio&&k===0){ // AUDIO GRABADO: un archivo por escena
+    audio=new Audio(e.audio);audio.onended=()=>{k=e.s.length-1;advance(tok)};audio.play().catch(()=>{});return;
+  }
+  if(voiceOn&&synth&&voice){
+    const u=new SpeechSynthesisUtterance(text);
+    u.voice=voice;u.lang=voice.lang;u.rate=.96;u.pitch=1;
+    u.onend=()=>advance(tok);u.onerror=()=>advance(tok);
+    synth.speak(u);
+  }else{
+    timer=setTimeout(()=>advance(tok),Math.max(2600,text.length*62));
+  }
+};
+
+const go=n=>{
+  stopAll();i=Math.max(0,Math.min(ESCENAS.length-1,n));k=0;
+  if(i===5)countUp();
+  if(playing)say();else paint();
+};
+const play=()=>{$('start').hidden=true;playing=true;if(k>=ESCENAS[i].s.length-1&&i===ESCENAS.length-1&&!synth?.speaking){i=0;k=0}if(i===5&&k===0)countUp();say()};
+const pause=()=>{playing=false;stopAll();paint()};
+
+$('bigplay').addEventListener('click',()=>{i=0;k=0;play()});
+$('play').addEventListener('click',()=>playing?pause():play());
+$('prev').addEventListener('click',()=>{$('start').hidden=true;go(i-1)});
+$('next').addEventListener('click',()=>{$('start').hidden=true;go(i+1)});
+$('segs').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(b){$('start').hidden=true;go(+b.dataset.n)}});
+$('chaps').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(b){$('start').hidden=true;go(+b.dataset.n);$('screen').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'})}});
+$('voice').addEventListener('click',()=>{
+  voiceOn=!voiceOn;
+  $('voice').setAttribute('aria-pressed',voiceOn);$('voice').setAttribute('aria-label',voiceOn?'Voz activada':'Voz apagada');
+  $('wave').style.display=voiceOn?'':'none';
+  if(playing){stopAll();say()}else paint();
+});
+addEventListener('keydown',e=>{
+  if(e.target.closest('a,button,input,textarea,select'))return;
+  if(e.key===' '){e.preventDefault();playing?pause():play()}
+  if(e.key==='ArrowRight')go(i+1);
+  if(e.key==='ArrowLeft')go(i-1);
+});
+addEventListener('pagehide',()=>synth&&synth.cancel());
+paint();
+}
+</script>
+</body>
+</html>
