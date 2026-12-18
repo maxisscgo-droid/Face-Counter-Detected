@@ -3,8 +3,8 @@
  * Formato internacional sin "+" ni espacios. México: 52 + 10 dígitos.
  */
 export const CONFIG = {
-  WA_NUMBER: "5210000000000", // <-- PON AQUÍ EL NÚMERO REAL
-  WA_DISPLAY: "+52 000 000 0000 (ejemplo)", // <-- texto visible del número
+  WA_NUMBER: "526671260799", // número de WhatsApp de AG-SIE
+  WA_DISPLAY: "+52 667 126 0799", // <-- texto visible del número
   MSG_DEFAULT:
     "Hola, me interesa agendar una demo de AG-SIE (Sistema Integral de Engorda). ¿Me pueden contactar?",
   MSG_FAQ: "Hola, tengo una pregunta sobre AG-SIE:",
