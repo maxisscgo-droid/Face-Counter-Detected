@@ -21,7 +21,7 @@ export default async function Footer() {
           <p className="mute">WhatsApp: {CONFIG.WA_DISPLAY}</p>
           <a className="btn btn-ac mt-4" href={waLink(CONFIG.MSG_DEFAULT)} target="_blank" rel="noopener">Escribir por WhatsApp</a>
           <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[15px]">
-            {[["#modulos", "Módulos"], ["#simulador", "Simulador"], ["#proceso", "Proceso"], ["#faq", "Preguntas"]].map(([h, t]) => (
+            {[["#como-funciona", "Cómo funciona"], ["#modulos", "Módulos"], ["#simulador", "Simulador"], ["#proceso", "Proceso"], ["#faq", "Preguntas"]].map(([h, t]) => (
               <a key={h} className="mute hover:text-ink" href={h}>{t}</a>
             ))}
           </div>

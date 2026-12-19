@@ -1,5 +1,6 @@
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
+import ComoFunciona from "@/components/ComoFunciona";
 import Diferenciador from "@/components/Diferenciador";
 import Simulador from "@/components/Simulador";
 import Modulos from "@/components/Modulos";
@@ -16,6 +17,7 @@ export default function Home() {
       <Navbar />
       <main>
         <Hero />
+        <ComoFunciona />
         <Diferenciador />
         <Simulador />
         <Modulos />

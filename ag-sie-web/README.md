@@ -54,3 +54,14 @@ Para revisar que todo compila antes de subirlo:
 ```bash
 npm run build
 ```
+
+## Recorrido narrado ("Cómo funciona")
+
+La sección *Cómo funciona* incrusta `public/recorrido/index.html#embed`, que es
+una copia de `../ag-sie/recorrido/` (página, logo y videos del avatar en
+`avatar/`). Si cambias el recorrido allá, vuelve a copiarlo:
+
+```bash
+cp ../ag-sie/recorrido/index.html public/recorrido/
+cp ../ag-sie/recorrido/avatar/avatar.js ../ag-sie/recorrido/avatar/escena-*.mp4 public/recorrido/avatar/
+```

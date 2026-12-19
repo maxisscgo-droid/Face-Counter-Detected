@@ -6,6 +6,7 @@ import { useUi } from "./UiProvider";
 import { CONFIG, waLink } from "@/lib/config";
 
 const LINKS = [
+  ["#como-funciona", "Cómo funciona"],
   ["#modulos", "Módulos"],
   ["#diferenciador", "Diferenciador"],
   ["#proceso", "Proceso"],

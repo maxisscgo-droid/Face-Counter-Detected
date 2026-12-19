@@ -1,0 +1,2 @@
+// Generado por avatar/preparar.py: no editar a mano.
+window.AVATAR={"files": {"0": "avatar/escena-1.mp4", "1": "avatar/escena-2.mp4", "2": "avatar/escena-3.mp4", "3": "avatar/escena-4.mp4", "4": "avatar/escena-5.mp4", "5": "avatar/escena-6.mp4", "6": "avatar/escena-7.mp4"}, "cues": {"0": [0.3, 4.85, 12.28], "1": [0.3, 3.87, 8.56], "2": [0.3, 5.93, 10.6], "3": [0.3, 4.25, 7.5], "4": [0.3, 5.67, 8.99], "5": [0.3, 5.88, 7.91], "6": [0.3, 6.19]}};

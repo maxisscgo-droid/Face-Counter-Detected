@@ -16,6 +16,7 @@
     Los subtítulos siempre se ven, con o sin sonido.
   - Colores: fondo #0c1410, texto #edf1ea, acento #e6ae48 y sus transparencias.
 -->
+<script>if(location.hash==='#embed')document.documentElement.classList.add('embed')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
@@ -38,6 +39,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .wrap{max-width:1080px;margin:0 auto;padding:clamp(28px,5vw,56px) max(5vw,16px) 64px}
 h1{font-size:clamp(34px,5vw,52px);max-width:20ch}
 .lede{color:var(--mute);font-size:clamp(17px,1.6vw,19px);margin-top:12px;max-width:58ch}
+
+/* Incrustado en la landing (recorrido/index.html#embed): solo el reproductor */
+.embed .top,.embed h1,.embed .lede,.embed .chaps,.embed .end{display:none}
+.embed .wrap{padding:0;max-width:none}
+.embed .player{margin-top:0}
+.embed .note{margin-top:10px}
 
 /* Reproductor */
 .player{margin-top:28px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#0f1a14}
@@ -382,7 +389,7 @@ h1{font-size:clamp(34px,5vw,52px);max-width:20ch}
 </main>
 
 <script src="avatar/avatar.js"></script>
-<script src="voz/voces.js"></script>
+<script>/* las voces generadas solo hacen falta si no hay video del avatar */if(!window.AVATAR)document.write('<script src="voz/voces.js"><\/script>')</script>
 <script>
 {
 /* CONFIG · WhatsApp de AG-SIE */
@@ -606,6 +613,11 @@ addEventListener('keydown',e=>{
   if(e.key==='ArrowRight')go(i+1);
   if(e.key==='ArrowLeft')go(i-1);
 });
+/* En modo incrustado, avisa su altura a la landing para que el marco no tenga scroll */
+if(document.documentElement.classList.contains('embed')){
+  const alto=()=>parent.postMessage({agsieAltura:document.documentElement.scrollHeight},'*');
+  const ro=new ResizeObserver(alto);ro.observe(document.body);alto();
+}
 addEventListener('pagehide',()=>{if(synth)synth.cancel();if(cur)cur.pause();avv.pause()});
 paint();
 }

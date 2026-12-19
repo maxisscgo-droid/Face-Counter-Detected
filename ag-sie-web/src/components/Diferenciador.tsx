@@ -3,7 +3,7 @@ import { CMP } from "@/lib/data";
 
 export default function Diferenciador() {
   return (
-    <section id="diferenciador" className="band">
+    <section id="diferenciador" className="band border-t rule">
       <div className="wrap">
         <FadeIn><h2 className="max-w-[20ch]">La utilidad de una engorda se gana o se pierde entre la comida y el peso.</h2></FadeIn>
         <FadeIn><p className="lede mt-6">Cuando cada área anota por su lado, nadie ve cuánto costó de verdad cada kilo. AG-SIE amarra todo al lote, desde que el ganado sale de origen hasta que se vende.</p></FadeIn>

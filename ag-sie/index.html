@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AG-SIE Sistema Integral de Engorda</title>
-<meta name="claude:search" content="Landing page de AG-SIE, sistema integral de engorda con asesoría operativa para corrales de engorda en México. Al hacer scroll, una tablet fija en el centro gira y se reduce mientras el texto de fondo cambia en tres etapas; abajo hay un simulador de costo por kilo ganado, módulos, un día en el corral y un formulario que arma el mensaje de WhatsApp. Fondo verde noche, texto claro y un solo acento dorado.">
+<meta name="claude:search" content="Landing page de AG-SIE, sistema integral de engorda con asesoría operativa para corrales de engorda en México. Al hacer scroll, una tablet fija en el centro gira y se reduce mientras el texto de fondo cambia en tres etapas; abajo hay un recorrido narrado en video por un ganadero, un simulador de costo por kilo ganado, módulos, un día en el corral y un formulario que arma el mensaje de WhatsApp. Fondo verde noche, texto claro y un solo acento dorado.">
 <!--
   ============================================================
   AG-SIE · Landing v2 (estructura + animaciones, sin imágenes)
@@ -121,6 +121,7 @@ details[open] .plus{transform:rotate(45deg)}
   <div class="flex items-center gap-4 h-[72px]" style="padding-inline:max(6vw,16px)">
     <a href="#hero" class="flex items-center gap-2 shrink-0 no-underline" aria-label="AG-SIE inicio"><img src="img/logo.png" alt="AG-SIE" style="height:40px;width:auto;display:block"></a>
     <nav class="hidden lg:flex items-center gap-7 ml-8 text-[15px]" aria-label="Secciones">
+      <a class="mute hover:text-ink no-underline" href="#como-funciona">Cómo funciona</a>
       <a class="mute hover:text-ink no-underline" href="#modulos">Módulos</a>
       <a class="mute hover:text-ink no-underline" href="#diferenciador">Diferenciador</a>
       <a class="mute hover:text-ink no-underline" href="#proceso">Proceso</a>
@@ -135,7 +136,7 @@ details[open] .plus{transform:rotate(45deg)}
   </div>
   <nav id="menu" class="hidden border-t rule pb-4" style="padding-inline:max(6vw,16px)" aria-label="Secciones móvil">
     <div class="grid pt-2 text-[18px]">
-      <a class="py-3 no-underline" href="#modulos">Módulos</a><a class="py-3 no-underline" href="#diferenciador">Diferenciador</a><a class="py-3 no-underline" href="#proceso">Proceso</a><a class="py-3 no-underline" href="#prueba">Prueba</a><a class="py-3 no-underline" href="#faq">Preguntas</a>
+      <a class="py-3 no-underline" href="#como-funciona">Cómo funciona</a><a class="py-3 no-underline" href="#modulos">Módulos</a><a class="py-3 no-underline" href="#diferenciador">Diferenciador</a><a class="py-3 no-underline" href="#proceso">Proceso</a><a class="py-3 no-underline" href="#prueba">Prueba</a><a class="py-3 no-underline" href="#faq">Preguntas</a>
       <button class="btn btn-ln mt-2" data-open-modal>Probar sistema</button>
     </div>
   </nav>
@@ -166,6 +167,7 @@ details[open] .plus{transform:rotate(45deg)}
       <p><b class="text-ink">AG-SIE</b> es el Sistema Integral de Engorda con asesoría operativa: recepción, báscula, planta, comederos, salud e inventario de tu corral en un solo hilo.</p>
       <div class="flex flex-wrap gap-3 mt-4">
         <a class="btn btn-ac" data-wa="default" href="#prueba" target="_blank" rel="noopener">Agendar demo por WhatsApp</a>
+        <a class="btn btn-ln" href="#recorrido">Ver cómo funciona · 2 min</a>
         <button class="btn btn-ln" data-open-modal>Probar el sistema</button>
       </div>
     </div>
@@ -173,8 +175,17 @@ details[open] .plus{transform:rotate(45deg)}
   </div>
 </section>
 
+<!-- ======================= Cómo funciona (recorrido narrado) ======================= -->
+<section id="como-funciona" class="band">
+  <div class="wrap">
+    <h2 class="fx max-w-[22ch]">Mira cómo te ayuda AG-SIE, en 2 minutos.</h2>
+    <p class="lede fx mt-6">Un ganadero te lo explica escena por escena: la llegada del ganado, los comederos, la planta, la salud y lo que te cuesta cada kilo.</p>
+    <iframe id="recorrido" class="fx mt-10" src="recorrido/index.html#embed" title="Recorrido narrado de AG-SIE" loading="lazy" allow="autoplay; fullscreen" style="width:100%;max-width:960px;height:640px;border:0;display:block;background:transparent;scroll-margin-top:84px"></iframe>
+  </div>
+</section>
+
 <!-- ======================= Diferenciador ======================= -->
-<section id="diferenciador" class="band">
+<section id="diferenciador" class="band border-t rule">
   <div class="wrap">
     <h2 class="fx max-w-[20ch]">La utilidad de una engorda se gana o se pierde entre la comida y el peso.</h2>
     <p class="lede fx mt-6">Cuando cada área anota por su lado, nadie ve cuánto costó de verdad cada kilo. AG-SIE amarra todo al lote, desde que el ganado sale de origen hasta que se vende.</p>
@@ -295,7 +306,7 @@ details[open] .plus{transform:rotate(45deg)}
     </div>
     <div>
       <p class="mute">WhatsApp: <span class="wa-num"></span></p>
-      <div class="flex flex-wrap gap-x-6 gap-y-2 mt-4 text-[15px]"><a class="mute no-underline hover:text-ink" href="#modulos">Módulos</a><a class="mute no-underline hover:text-ink" href="#simulador">Simulador</a><a class="mute no-underline hover:text-ink" href="#proceso">Proceso</a><a class="mute no-underline hover:text-ink" href="#faq">Preguntas</a></div>
+      <div class="flex flex-wrap gap-x-6 gap-y-2 mt-4 text-[15px]"><a class="mute no-underline hover:text-ink" href="#como-funciona">Cómo funciona</a><a class="mute no-underline hover:text-ink" href="#modulos">Módulos</a><a class="mute no-underline hover:text-ink" href="#simulador">Simulador</a><a class="mute no-underline hover:text-ink" href="#proceso">Proceso</a><a class="mute no-underline hover:text-ink" href="#faq">Preguntas</a></div>
       <p class="text-[14px] mute mt-6">© <span id="yr"></span> AG-SIE</p>
     </div>
   </div>
@@ -545,6 +556,15 @@ $('tour-start').addEventListener('click',()=>{closeModal();$('tour').classList.r
 $('tour-next').addEventListener('click',()=>{if(tourI<TOUR.length-1)tourShow(tourI+1);else $('tour').classList.add('hidden')});
 $('tour-exit').addEventListener('click',()=>$('tour').classList.add('hidden'));
 }
+</script>
+<script>
+/* El recorrido incrustado avisa su altura: se ajusta el marco para que no tenga scroll propio */
+addEventListener('message',e=>{
+  const h=e.data&&e.data.agsieAltura;
+  if(typeof h!=='number'||!(h>200&&h<3000))return;
+  const f=document.getElementById('recorrido');
+  if(f&&Math.abs(f.offsetHeight-h)>2){f.style.height=Math.ceil(h)+'px';window.ScrollTrigger&&ScrollTrigger.refresh()}
+});
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>

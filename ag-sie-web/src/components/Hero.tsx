@@ -77,6 +77,7 @@ export default function Hero() {
           </p>
           <div className="mt-4 flex flex-wrap gap-3">
             <a className="btn btn-ac" href={waLink(CONFIG.MSG_DEFAULT)} target="_blank" rel="noopener">Agendar demo por WhatsApp</a>
+            <a className="btn btn-ln" href="#recorrido">Ver cómo funciona · 2 min</a>
             <button className="btn btn-ln" onClick={openModal}>Probar el sistema</button>
           </div>
         </div>
